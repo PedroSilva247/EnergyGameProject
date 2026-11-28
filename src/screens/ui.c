@@ -10,6 +10,7 @@
 #include "../../include/menu_screen.h"
 #include "../../include/ui.h"
 #include "../../include/sound.h"
+#include "../../include/effects.h"
 
 
 Texture2D levelButtonFrameTex;
@@ -28,6 +29,11 @@ Texture2D gameplayPanelTex;
 Texture2D mapFrameTex;
 Texture2D pausePanelTex;
 Texture2D playerPortraitTex;
+Texture2D playerPortraitBlindTex;
+Texture2D playerPortraitInvisibleTex;
+Texture2D playerPortraitBlindInvisibleTex;
+Texture2D iconBlindnessTex;
+Texture2D iconInvisibilityTex;
 
 float defaultCenterButtonX;
 float defaultCenterButtonY;
@@ -97,6 +103,15 @@ void LoadUITexturePack() {
 
     playerPortraitTex = LoadTexture("resources/uiTextures/retrato.png");
     SetTextureFilter(playerPortraitTex, TEXTURE_FILTER_POINT);
+
+    playerPortraitBlindTex = LoadTexture("resources/uiTextures/retrato_vendado.png");
+    SetTextureFilter(playerPortraitBlindTex, TEXTURE_FILTER_POINT);
+
+    playerPortraitInvisibleTex = LoadTexture("resources/uiTextures/retrato_invisivel.png");
+    SetTextureFilter(playerPortraitInvisibleTex, TEXTURE_FILTER_POINT);
+
+    playerPortraitBlindInvisibleTex = LoadTexture("resources/uiTextures/retrato_vendado_invisivel.png");
+    SetTextureFilter(playerPortraitBlindInvisibleTex, TEXTURE_FILTER_POINT);
 }
 
 void UnloadUITextures(void) {
@@ -113,6 +128,9 @@ void UnloadUITextures(void) {
     UnloadTexture(gameplayPanelTex);
     UnloadTexture(pausePanelTex);
     UnloadTexture(playerPortraitTex);
+    UnloadTexture(playerPortraitBlindTex);
+    UnloadTexture(playerPortraitInvisibleTex);
+    UnloadTexture(playerPortraitBlindInvisibleTex);
 }
 
 void DrawBackground(int n) {
@@ -161,17 +179,30 @@ void DrawLogo() {
     DrawTexturePro(logoTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
 }
 
-void DrawPlayerPortrait(int headerY) {
+void DrawPlayerPortrait(int headerY, Player* player) {
 
-    
+    bool blind = hasPlayerEffect(player, "blindness");
+    bool invisible = hasPlayerEffect(player, "invisibility");
 
     float widthPortrait = windowWidth / 10;
     float heightPortrait = (playerPortraitTex.height / playerPortraitTex.width) * widthPortrait;
 
+    Texture2D tex = playerPortraitTex;
+    if (blind && invisible){
+        tex = playerPortraitBlindInvisibleTex;
+    }
+    else if (blind){
+        tex = playerPortraitBlindTex;
+    }
+    else if (invisible){
+        tex = playerPortraitInvisibleTex;
+    }
     Rectangle source = { 0, 0, (float)playerPortraitTex.width, (float)playerPortraitTex.height };
 
     Rectangle dest   = { windowWidth / 2 - widthPortrait/ 2,  headerY, widthPortrait , heightPortrait};
-    DrawTexturePro(playerPortraitTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+
+    DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 }
 
 Button* createButton(Rectangle rec, void (*func) (void), char* str) {

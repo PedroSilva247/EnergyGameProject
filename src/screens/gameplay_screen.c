@@ -24,7 +24,7 @@ void DrawHeader(Player* player, Level* level, int x, int y) {
 	DrawEnergy(player, level, x, y);
 	DrawCrystalsCounter(player, level, x, y + 30);
 	DrawRounds(level, x, y + 60);
-	DrawPlayerPortrait(y);
+	DrawPlayerPortrait(y, player);
 }
 void DrawEnergy(Player* player, Level* level, int x, int y) {
 	DrawRectangleLinesEx((Rectangle) {x, y, windowWidth/6, 24}, 5.0F, BLACK);
