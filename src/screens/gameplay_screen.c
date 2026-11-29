@@ -49,22 +49,22 @@ void verifyKeyboardScreen(void) {
 	}
 }
 
-void DrawRestartScreen(void) {
-	int cx = GetScreenWidth() / 2;
-	int cy = GetScreenHeight() / 2;
+// void DrawRestartScreen(void) {
+// 	int cx = GetScreenWidth() / 2;
+// 	int cy = GetScreenHeight() / 2;
 
-	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(GRAY, 0.6f));                   // fundo translucido
-	DrawRectangleRec((Rectangle){cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, RAYWHITE);
-	DrawRectangleLinesEx((Rectangle) {cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, 5.0F, BLACK);
-	DrawRectangleRec((Rectangle){cx - 7*tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
-	DrawRectangleLinesEx((Rectangle) {cx - 7*tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
-	DrawRectangleRec((Rectangle){cx + tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
-	DrawRectangleLinesEx((Rectangle) {cx + tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
+// 	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(GRAY, 0.6f));                   // fundo translucido
+// 	DrawRectangleRec((Rectangle){cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, RAYWHITE);
+// 	DrawRectangleLinesEx((Rectangle) {cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, 5.0F, BLACK);
+// 	DrawRectangleRec((Rectangle){cx - 7*tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
+// 	DrawRectangleLinesEx((Rectangle) {cx - 7*tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
+// 	DrawRectangleRec((Rectangle){cx + tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
+// 	DrawRectangleLinesEx((Rectangle) {cx + tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
 
-	DrawText("Reiniciar a fase?", cx - MeasureText("Reiniciar a fase?", 30) / 2, (int)(cy - 3*tile/2), 30, BLACK);
-	DrawText("Sim [S]", (int)(cx - 2*tile - MeasureText("Sim [S]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
-	DrawText("Nao [N]", (int)(cx + 2*tile - MeasureText("Nao [N]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
-}
+// 	DrawText("Reiniciar a fase?", cx - MeasureText("Reiniciar a fase?", 30) / 2, (int)(cy - 3*tile/2), 30, BLACK);
+// 	DrawText("Sim [S]", (int)(cx - 2*tile - MeasureText("Sim [S]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
+// 	DrawText("Nao [N]", (int)(cx + 2*tile - MeasureText("Nao [N]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
+// }
 
 void DrawPlayerEffects(Player* player, Level* level, bool* isPlayerInvisible) {
 	if(hasPlayerEffect(player, "blindness")) {
@@ -80,17 +80,29 @@ void finishGame() {
 	currentScreenGameplay = SCREEN_GAMEPLAY_END;
 }
 
+void DrawEndStats(Player* player, Rectangle endPanel) {
+	int panelWidth = endPanel.width/1.2;
+	int panelHeight = (float)((float)statsPanelTex.height/(float)statsPanelTex.width) * panelWidth;
+	int panelX = windowWidth/2 - panelWidth/2;
+	//int panelY = endPanel.y + endPanel.height/10;
+	int panelY = windowHeight/2 - panelHeight/2 - endPanel.height/5.7;
+
+	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
+    Rectangle dest   = { (float) panelX, (float) panelY, (float) panelWidth, panelHeight };
+    DrawTexturePro(statsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+}
+
 void DrawEndPanel(Player* player, bool win) {
 	Texture2D tex = win ? victoryPanelTex : defeatPanelTex;
 
-	int panelWidth = windowWidth/1.35;
-	int panelHeight = (float)((float)tex.height/(float)tex.width) * panelWidth;
-	int panelX = windowWidth/2 - panelWidth/2;
-	int panelY = windowHeight/2 - panelHeight/2;
+	float panelWidth = windowWidth/1.35;
+	float panelHeight = (float)((float)tex.height/(float)tex.width) * panelWidth;
+	float panelX = windowWidth/2 - panelWidth/2;
+	float panelY = windowHeight/2 - panelHeight/2;
 
 
 	Rectangle source = { 0, 0, (float)tex.width, (float)tex.height };
-    Rectangle dest   = { (float) panelX, (float) panelY, (float) panelWidth, (float)((float)tex.height/(float)tex.width) * panelWidth };
+    Rectangle dest   = { panelX, panelY, panelWidth, panelHeight };
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
 	if(win){
@@ -102,6 +114,8 @@ void DrawEndPanel(Player* player, bool win) {
 		updateButton(endGameplayScreenButtons[1], (Rectangle) {defaultCenterButtonX + defaultButtonSize.x/2 + defaultButtonGap/2, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
 		updateButton(endGameplayScreenButtons[2], (Rectangle) {0, 0, 0, 0});
 	}
+
+	DrawEndStats(player, (Rectangle) {panelX, panelY, panelWidth, panelHeight});
 
 	
 	for(int i = 0; i < countEndGameplayScreenButtons; i++) {
@@ -170,6 +184,32 @@ void verifyKeyboardGameplay(Player* player, Map* map) {
 	if (IsKeyPressed(KEY_ESCAPE)){
         currentScreenGameplay = SCREEN_GAMEPLAY_PAUSE;
     }  
+}
+
+void DrawPlayerPortrait(int headerY, Player* player) {
+
+    bool isBlind = hasPlayerEffect(player, "blindness");
+    bool isInvisible = hasPlayerEffect(player, "invisibility");
+
+    float widthPortrait = windowWidth / 10;
+    float heightPortrait = (playerPortraitTex.height / playerPortraitTex.width) * widthPortrait;
+
+    Texture2D tex = playerPortraitTex;
+    if (isBlind && isInvisible){
+        tex = playerPortraitBlindInvisibleTex;
+    }
+    else if (isBlind){
+        tex = playerPortraitBlindTex;
+    }
+    else if (isInvisible){
+        tex = playerPortraitInvisibleTex;
+    }
+    Rectangle source = { 0, 0, (float)playerPortraitTex.width, (float)playerPortraitTex.height };
+
+    Rectangle dest   = { windowWidth / 2 - widthPortrait/ 2,  headerY, widthPortrait , heightPortrait};
+
+
+    DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 }
 
 
@@ -242,16 +282,16 @@ void DrawGameplayScreen(Level* level, Player* player) {
 			break;	
 	}
 
-	if (confirmingrestart){
-		DrawRestartScreen();
-		if (IsKeyPressed(KEY_S)){
-			restartRequested = 1;
-			confirmingrestart = 0;
-		}
-		if (IsKeyPressed(KEY_N)){
-			confirmingrestart = 0;
-		}
-	}
+	// if (confirmingrestart){
+	// 	DrawRestartScreen();
+	// 	if (IsKeyPressed(KEY_S)){
+	// 		restartRequested = 1;
+	// 		confirmingrestart = 0;
+	// 	}
+	// 	if (IsKeyPressed(KEY_N)){
+	// 		confirmingrestart = 0;
+	// 	}
+	// }
 }
 
 

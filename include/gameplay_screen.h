@@ -27,5 +27,6 @@ void DrawRestartHint(void);
 void DrawPlayerEffects(Player* player, Level* level, bool* isPlayerInvisible);
 void backToGameplay();
 void finishGame();
+void DrawPlayerPortrait(int headerY, Player* player);
 
 #endif

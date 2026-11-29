@@ -126,6 +126,12 @@ void hitTrap(Player* player, Map* map) {
     map->grid[player->y*map->width + player->x] = 'e';
 }
 
+void clearEfects(Player* player) {
+    for(int i = 0; i < player->nEffects; i++) {
+        strcpy(player->effects[i], "");
+    }
+}
+
 void getRecover(Player* player, Level* level) {
     player->energy += recoverEnergy;
     PlaySound(recoverSound);
@@ -137,6 +143,8 @@ void getRecover(Player* player, Level* level) {
         }
     }
     level->map->grid[player->y*level->map->width + player->x] = 'e';
+
+    clearEfects(player);
 }
 
 void updatePlayer(Player* player) {
