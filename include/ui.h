@@ -18,11 +18,13 @@ extern Texture2D defeatPanelTex;
 extern Texture2D gameplayPanelTex;
 extern Texture2D mapFrameTex;
 extern Texture2D pausePanelTex;
+extern Texture2D playerPortraitTex;
 extern Texture2D playerPortraitBlindTex;
 extern Texture2D playerPortraitInvisibleTex;
 extern Texture2D playerPortraitBlindInvisibleTex;
 extern Texture2D iconBlindnessTex;
 extern Texture2D iconInvisibilityTex;
+extern Texture2D statsPanelTex;
 
 
 
@@ -71,7 +73,7 @@ void DrawBackground(int n);
 
 void DrawBackgroundDarkFilter();
 
-void DrawPlayerPortrait(int headerY, Player* player);
+
 
 void DrawSimplePanel(int x, int y, int width);
 void DrawGameplayPanel(int x, int y, int width);
