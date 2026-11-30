@@ -8,6 +8,9 @@ extern Sound defeatSound;
 extern Sound selectSound;
 extern Sound finishLineSound;
 extern Sound recoverSound;
+extern Sound victorySound;
+extern Sound trapSound;
+extern Sound randomEventSound;
 
 
 extern Music menuMusic;

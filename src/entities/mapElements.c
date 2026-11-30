@@ -128,17 +128,26 @@ void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {
 
 	if(verifyPlayerTile(player, level->map) == 'c') {
 		getCrystal(player, level->map);
+        PlaySound(crystalSound);
 	}
 	if(verifyPlayerTile(player, level->map) == 't') {
 		hitTrap(player, level->map);
+        PlaySound(trapSound);
 	}
     if(verifyPlayerTile(player, level->map) == 'r') {
 		getRecover(player, level);
+        PlaySound(recoverSound);
 	}
     if(verifyPlayerTile(player, level->map) == '?') {
+        PlaySound(randomEventSound);
 		getRandomEvent(player, level->map);
 	}
     if(verifyPlayerTile(player, level->map) == 'f' && *isFinishLineOpened) {
+        if (!level->victorySoundPlayed) {
+            level->victorySoundPlayed = true;
+            PlaySound(victorySound);
+            StopMusicStream(gameMusic);
+        }
 		finishGame();
 	}
 }

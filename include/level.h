@@ -15,6 +15,7 @@ typedef struct Level {
     int minCrystals;
     int numLevel;
     bool finishLineSoundPlayed;
+    bool victorySoundPlayed;
 } Level;
 
 extern Level* currentLevel;

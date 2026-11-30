@@ -1,11 +1,16 @@
 #include "../../include/sound.h"
 #include "../../include/config.h"
+#include "../../include/level.h"
+
 
 Sound crystalSound;
 Sound defeatSound;
 Sound selectSound;
 Sound finishLineSound;
 Sound recoverSound;
+Sound victorySound;
+Sound trapSound;
+Sound randomEventSound;
 
 
 Music gameMusic;
@@ -19,6 +24,9 @@ void LoadSounds(void){
     selectSound = LoadSound("resources/sounds/Select.wav");
     finishLineSound = LoadSound("resources/sounds/gateOpen.wav");
     recoverSound = LoadSound("resources/sounds/recover.wav");
+    victorySound = LoadSound("resources/sounds/Victory.wav");
+    trapSound = LoadSound("resources/sounds/trap.wav");
+    randomEventSound = LoadSound("resources/sounds/random_event.wav");
 
 
     menuMusic = LoadMusicStream("resources/sounds/menu.mp3");
@@ -31,6 +39,9 @@ void UnloadSounds(void){
     UnloadSound(selectSound);
     UnloadSound(finishLineSound);
     UnloadSound(recoverSound);
+    UnloadSound(victorySound);
+    UnloadSound(randomEventSound);
+    UnloadSound(trapSound);
 
     UnloadMusicStream(menuMusic);
     UnloadMusicStream(gameMusic);
@@ -44,7 +55,10 @@ void setVolumes() {
     SetSoundVolume(defeatSound, 0.6f);
     SetSoundVolume(selectSound, 0.6f);
     SetSoundVolume(finishLineSound, 0.6f);
-    SetSoundVolume(recoverSound, 0.6f);
+    SetSoundVolume(recoverSound, 0.4f);
+    SetSoundVolume(trapSound, 0.6f);
+    SetSoundVolume(randomEventSound, 0.6f);
+    SetSoundVolume(victorySound, 0.6f);
 }
 
 void UpdateMusic(void){
@@ -52,7 +66,7 @@ void UpdateMusic(void){
         if (IsMusicStreamPlaying(menuMusic)) {
             StopMusicStream(menuMusic);
         }
-        if (!IsMusicStreamPlaying(gameMusic)) {
+        if (!IsMusicStreamPlaying(gameMusic) && currentScreenGameplay!=SCREEN_GAMEPLAY_END) {
             PlayMusicStream(gameMusic);
         }
         UpdateMusicStream(gameMusic);

@@ -112,6 +112,12 @@ void LoadUITexturePack() {
 
     playerPortraitBlindInvisibleTex = LoadTexture("resources/uiTextures/retrato_vendado_invisivel.png");
     SetTextureFilter(playerPortraitBlindInvisibleTex, TEXTURE_FILTER_POINT);
+
+    iconBlindnessTex = LoadTexture("resources/uiTextures/icone_cegueira.png");
+    SetTextureFilter(iconBlindnessTex, TEXTURE_FILTER_POINT);
+
+    iconInvisibilityTex = LoadTexture("resources/uiTextures/icone_invisivel.png");
+    SetTextureFilter(iconInvisibilityTex, TEXTURE_FILTER_POINT);
 }
 
 void UnloadUITextures(void) {
@@ -200,6 +206,8 @@ void DrawPlayerPortrait(int headerY, Player* player) {
     Rectangle source = { 0, 0, (float)playerPortraitTex.width, (float)playerPortraitTex.height };
 
     Rectangle dest   = { windowWidth / 2 - widthPortrait/ 2,  headerY, widthPortrait , heightPortrait};
+
+    
 
 
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);

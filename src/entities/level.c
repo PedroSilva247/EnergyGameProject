@@ -41,6 +41,7 @@ Level* createLevel(Map* map, int initialEnergy, int maxEnergy, int minCrystals, 
     level->minCrystals = minCrystals;
     level->numLevel = numLevel;
     level->finishLineSoundPlayed = false;
+    level->victorySoundPlayed = false;
 
 	return level;
 }

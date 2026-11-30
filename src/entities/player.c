@@ -115,7 +115,6 @@ char verifyPlayerTile(Player* player, Map* map) {
 void getCrystal(Player* player, Map* map) {
     player->crystals ++;
     map->grid[player->y*map->width + player->x] = 'e';
-    PlaySound(crystalSound);
 }
 
 void hitTrap(Player* player, Map* map) {
@@ -128,7 +127,7 @@ void hitTrap(Player* player, Map* map) {
 
 void getRecover(Player* player, Level* level) {
     player->energy += recoverEnergy;
-    PlaySound(recoverSound);
+    player->nEffects = 0;
     if(player->energy > level->maxEnergy) {
         if(recoverHealsMoreThanMax) {
             level->maxEnergy = player->energy;
