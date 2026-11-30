@@ -20,11 +20,14 @@ static int confirmingrestart = 0;
 ScreenGameplay currentScreenGameplay = SCREEN_GAMEPLAY_GAMEPLAY;
 
 
-void DrawHeader(Player* player, Level* level, int x, int y) {
-	DrawEnergy(player, level, x, y);
-	DrawCrystalsCounter(player, level, x, y + 30);
-	DrawRounds(level, x, y + 60);
-	DrawPlayerPortrait(y, player);
+void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
+	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
+    Rectangle dest = headerRec;
+    DrawTexturePro(statsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+	// DrawEnergy(player, level, headerRec.x, headerRec.y);
+	// DrawCrystalsCounter(player, level, headerRec.x, headerRec.y + 30);
+	// DrawRounds(level, headerRec.x, headerRec.y + 60);
+	// DrawPlayerPortrait(headerRec.y, player);
 }
 void DrawEnergy(Player* player, Level* level, int x, int y) {
 	DrawRectangleLinesEx((Rectangle) {x, y, windowWidth/6, 24}, 5.0F, BLACK);
@@ -95,14 +98,17 @@ void DrawEndStats(Player* player, Rectangle endPanel) {
 void DrawEndPanel(Player* player, bool win) {
 	Texture2D tex = win ? victoryPanelTex : defeatPanelTex;
 
-	float panelWidth = windowWidth/1.35;
-	float panelHeight = (float)((float)tex.height/(float)tex.width) * panelWidth;
-	float panelX = windowWidth/2 - panelWidth/2;
-	float panelY = windowHeight/2 - panelHeight/2;
-
+	Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.35)/2, windowHeight/2 - ((float)((float)tex.height/(float)tex.width) * (windowWidth/1.35))/2, windowWidth/1.35, (float)((float)tex.height/(float)tex.width) * (windowWidth/1.35)};
+	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)tex.width/(float)tex.height) * (windowHeight/1.35))/2, windowHeight/2 - (windowHeight/1.35)/2, (float)((float)tex.width/(float)tex.height) * (windowHeight/1.35), windowHeight/1.35};
+	Rectangle panelRec;
+	if (panelRecBasedHeight.width < panelRecBasedWidth.width) {
+		panelRec = panelRecBasedHeight;
+	} else {
+		panelRec = panelRecBasedWidth;
+	}
 
 	Rectangle source = { 0, 0, (float)tex.width, (float)tex.height };
-    Rectangle dest   = { panelX, panelY, panelWidth, panelHeight };
+    Rectangle dest   = panelRec;
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
 	if(win){
@@ -115,7 +121,7 @@ void DrawEndPanel(Player* player, bool win) {
 		updateButton(endGameplayScreenButtons[2], (Rectangle) {0, 0, 0, 0});
 	}
 
-	DrawEndStats(player, (Rectangle) {panelX, panelY, panelWidth, panelHeight});
+	DrawEndStats(player, panelRec);
 
 	
 	for(int i = 0; i < countEndGameplayScreenButtons; i++) {
@@ -131,13 +137,18 @@ void DrawEndScreen(Player* player, Level* level) {
 }
 
 void DrawPausePanel() {
-	int panelWidth = windowWidth/1.6;
-	int panelHeight = (float)((float)pausePanelTex.height/(float)pausePanelTex.width) * panelWidth;
-	int panelX = windowWidth/2 - panelWidth/2;
-	int panelY = windowHeight/2 - panelHeight/2;
+
+	Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.6)/2, windowHeight/2 - ((float)((float)pausePanelTex.height/(float)pausePanelTex.width) * (windowWidth/1.6))/2, windowWidth/1.6, (float)((float)pausePanelTex.height/(float)pausePanelTex.width) * (windowWidth/1.6)};
+	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)pausePanelTex.width/(float)pausePanelTex.height) * (windowHeight/1.6))/2, windowHeight/2 - (windowHeight/1.6)/2, (float)((float)pausePanelTex.width/(float)pausePanelTex.height) * (windowHeight/1.6), windowHeight/1.6};
+	Rectangle panelRec;
+	if (panelRecBasedHeight.width < panelRecBasedWidth.width) {
+		panelRec = panelRecBasedHeight;
+	} else {
+		panelRec = panelRecBasedWidth;
+	}
 
 	Rectangle source = { 0, 0, (float)pausePanelTex.width, (float)pausePanelTex.height };
-    Rectangle dest   = { (float) panelX, (float) panelY, (float) panelWidth, (float)((float)pausePanelTex.height/(float)pausePanelTex.width) * panelWidth };
+    Rectangle dest   = panelRec;
     DrawTexturePro(pausePanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
 	updateButton(pauseGameplayScreenButtons[0], (Rectangle) {defaultCenterButtonX, defaultCenterButtonY - 2*defaultButtonGap - defaultButtonSize.y + windowHeight/30, defaultButtonSize.x, defaultButtonSize.y});
@@ -218,19 +229,26 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	int oldY = player->y;
 	bool isFinishLineOpened = false;
 
-	int panelWidth = windowWidth/1.2;
-	int panelHeight = (float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * panelWidth;
-	int panelX = windowWidth/2 - panelWidth/2;
-	int panelY = windowHeight/2 - panelHeight/2;
+	Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.2)/2, windowHeight/2 - ((float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * (windowWidth/1.2))/2, windowWidth/1.2, (float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * (windowWidth/1.2)};
+	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)gameplayPanelTex.width/(float)gameplayPanelTex.height) * (windowHeight/1.2))/2, windowHeight/2 - (windowHeight/1.2)/2, (float)((float)gameplayPanelTex.width/(float)gameplayPanelTex.height) * (windowHeight/1.2), windowHeight/1.2};
+	Rectangle panelRec;
+	if (panelRecBasedHeight.width < panelRecBasedWidth.width) {
+		panelRec = panelRecBasedHeight;
+	} else {
+		panelRec = panelRecBasedWidth;
+	}
 
-	int panelInlinePadding = panelWidth/((float)gameplayPanelTex.width/34);  // o numero é o padding em pixels na imagem em tamanho bruto
-	int panelBlockPadding = panelHeight/((float)gameplayPanelTex.height/50);	// o numero é o padding em pixels na imagem em tamanho bruto
+	int panelInlinePadding = panelRec.width/((float)gameplayPanelTex.width/34);  // o numero é o padding em pixels na imagem em tamanho bruto
+	int panelBlockPadding = panelRec.height/((float)gameplayPanelTex.height/50);	// o numero é o padding em pixels na imagem em tamanho bruto
 
-	int headerX = panelX + panelInlinePadding;
-	int headerY = panelY + panelBlockPadding;
+	int headerMapDistance = panelBlockPadding/2; // espaco entre o header e o mapa
+	
+	Rectangle headerRec = {panelRec.x + panelInlinePadding, panelRec.y + panelBlockPadding, panelRec.width - 2*panelInlinePadding, (panelRec.width - 2*panelInlinePadding) * (float) ((float) statsPanelTex.height / (float) statsPanelTex.width)};
 
-	int mapY = headerY + 76 + 50;	// o segundo numero é o espaco entre a terceira linha do header e o mapa
-	int mapWidth = panelHeight - (mapY - panelY) - panelBlockPadding;
+	int mapY = panelRec.y + panelBlockPadding + headerRec.height + headerMapDistance;	
+	int mapSize = panelRec.height - (mapY - panelRec.y) - panelBlockPadding;
+
+	
 
 	bool isPlayerInvisible = false;
 
@@ -246,13 +264,13 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	DrawBackground(1);
 	DrawBackgroundDarkFilter();
 
-	DrawGameplayPanel(panelX, panelY, panelWidth);
+	DrawGameplayPanel(panelRec.x, panelRec.y, panelRec.width);
 
-	DrawHeader(player, level, headerX, headerY);
+	DrawHeader(player, level, headerRec);
 
 	updateMapElements(level, player, &isFinishLineOpened);
 
-	DrawMap(level->map, isFinishLineOpened, mapWidth, mapY);
+	DrawMap(level->map, isFinishLineOpened, mapSize, mapY);
 	updatePlayer(player);
 	
 	
@@ -293,5 +311,4 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	// 	}
 	// }
 }
-
 

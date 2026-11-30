@@ -105,17 +105,21 @@ void DrawLevelNumber(char nChar[3], int posX, int posY, bool hover) {
 
 void DrawMenuScreen(Level* levels[100], int countLevels) {
 
-    int panelWidth = windowWidth/1.3;
-    int panelHeight = (float)(328.0f/448.0f) * panelWidth;
-    int panelX = windowWidth/2 - panelWidth/2;
-    int panelY = windowHeight/2 - panelHeight/2;
+    Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.3)/2, windowHeight/2 - ((float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3))/2, windowWidth/1.3, (float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3)};
+	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3))/2, windowHeight/2 - (windowHeight/1.3)/2, (float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3), windowHeight/1.3};
+	Rectangle panelRec;
+	if (panelRecBasedHeight.width < panelRecBasedWidth.width) {
+		panelRec = panelRecBasedHeight;
+	} else {
+		panelRec = panelRecBasedWidth;
+	}
 
-    LevelSquare** levelSquareList = createLevelSquareList(levels, countLevels, (Vector2) {panelX + panelWidth/13, panelY + panelHeight/9.5});
+    LevelSquare** levelSquareList = createLevelSquareList(levels, countLevels, (Vector2) {panelRec.x + panelRec.width/13, panelRec.y + panelRec.height/9.5});
     DrawBackground(0);
     DrawBackgroundDarkFilter();
 
 
-    DrawSimplePanel(panelX, panelY, panelWidth);
+    DrawSimplePanel(panelRec.x, panelRec.y, panelRec.width);
 
     DrawLevelSquareList(levelSquareList, countLevels);
     verifyMouseMenu(levelSquareList, countLevels);

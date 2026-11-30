@@ -178,8 +178,17 @@ void DrawGameplayPanel(int x, int y, int width) {
 }
 
 void DrawLogo() {
+    Rectangle logoRecBasedWidth = { windowWidth/4, windowHeight/6, (float)windowWidth/2, (float)((float)logoTex.height / (float)logoTex.width)*((float)windowWidth/2.0f) };
+	Rectangle logoRecBasedHeight = { windowWidth/2 - ((float)((float)logoTex.width/(float)logoTex.height) * (windowHeight/5))/2, windowHeight/6, (float)((float)logoTex.width/(float)logoTex.height) * (windowHeight/5), windowHeight/5};
+	Rectangle logoRec;
+	if (logoRecBasedWidth.width < logoRecBasedHeight.width) {
+		logoRec = logoRecBasedWidth;
+	} else {
+		logoRec = logoRecBasedHeight;
+	}
+
     Rectangle source = { 0, 0, (float)logoTex.width, (float)logoTex.height }; //altura do png e largura
-    Rectangle dest   = { windowWidth/4, windowHeight/10 + 50, (float)windowWidth/2, (float)((float)logoTex.height / (float)logoTex.width)*((float)windowWidth/2.0f) }; //coloca em proporcao
+    Rectangle dest   = logoRec;
     DrawTexturePro(logoTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
 }
 
