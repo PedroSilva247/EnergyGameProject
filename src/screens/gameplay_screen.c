@@ -19,21 +19,73 @@ static int confirmingrestart = 0;
 
 ScreenGameplay currentScreenGameplay = SCREEN_GAMEPLAY_GAMEPLAY;
 
+float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight) {
+    float baseSize = 100.0f;
+    float spacing = 1.0f;
+    
+    Vector2 textSize = MeasureTextEx(font, text, baseSize, spacing);
+    
+    if (textSize.y == 0) return targetHeight;
+    
+    float finalFontSize = (targetHeight / textSize.y) * baseSize;
+    
+    return finalFontSize;
+}
+
+void DrawEnergy(Player* player, Level* level, Rectangle rec) {
+	float padding = rec.width * 0.05f;
+	float gap = padding;
+	float lineThink = rec.width * 0.007f;
+
+	
+
+	Rectangle sourceIcon = { 0, 0, (float)energyIconTex.width, (float)energyIconTex.height };
+	Rectangle destIcon = {rec.x + padding, rec.y + padding, ((float)energyIconTex.width/(float)energyIconTex.height)*rec.height - 2*padding, rec.height - 2*padding};
+	DrawTexturePro(energyIconTex, sourceIcon, destIcon, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	Rectangle energyBarAndNumber = {destIcon.x + destIcon.width + gap, rec.y + padding, (rec.x + rec.width - padding) - (destIcon.x + destIcon.width + gap), rec.height - 2*padding};
+	
+
+
+	Rectangle outlineBar = {energyBarAndNumber.x, energyBarAndNumber.y, energyBarAndNumber.width, rec.height * 0.2f };
+	Rectangle backgroundBar = {outlineBar.x + lineThink, outlineBar.y + lineThink, outlineBar.width - 2*lineThink, outlineBar.height - 2*lineThink};
+	Rectangle yellowBar = {outlineBar.x + lineThink, outlineBar.y + lineThink, (outlineBar.width - 2*lineThink) * (float)((float)player->energy / (float)level->maxEnergy), outlineBar.height - 2*lineThink};
+	
+	const char* energyText = TextFormat("%d/%d", player->energy, level->maxEnergy);
+	float fontSize = CalculateFontSizeByHeight(fontDefault, energyText, (energyBarAndNumber.y + energyBarAndNumber.height) - (outlineBar.y + outlineBar.height) - padding);
+	float spacing = fontSize/15.0f;
+
+
+	Vector2 textSize = MeasureTextEx(fontDefault, energyText, fontSize, spacing);
+
+	DrawRectangleLinesEx(outlineBar, lineThink, DARK_BROWN_PANELS);
+	DrawRectangleRec(backgroundBar, BROWN_PANELS);
+	DrawRectangleRec(yellowBar, YELLOW_ENERGY);
+
+	DrawTextEx(fontDefault, energyText, (Vector2) {(energyBarAndNumber.x + energyBarAndNumber.width/2) - (textSize.x/2), outlineBar.y + outlineBar.height + padding}, fontSize, spacing, WHITE);
+}
 
 void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
     Rectangle dest = headerRec;
     DrawTexturePro(statsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
-	// DrawEnergy(player, level, headerRec.x, headerRec.y);
+
+	float paddingInline = 32.0f/(float)statsPanelTex.width * headerRec.width;
+	float paddingBlock = 32.0f/(float)statsPanelTex.height * headerRec.height;
+	float gap = 24.0f/(float)statsPanelTex.width * headerRec.width;
+
+	Rectangle rec1 = {headerRec.x + paddingInline, headerRec.y + paddingBlock, 252.0f/(float)statsPanelTex.width * headerRec.width, headerRec.height - 2*paddingBlock};
+	Rectangle rec2 = {rec1.x + rec1.width + gap, headerRec.y + paddingBlock, 114.0f/(float)statsPanelTex.width * headerRec.width, headerRec.height - 2*paddingBlock};
+	Rectangle rec3 = {rec2.x + rec2.width + gap, headerRec.y + paddingBlock, 114.0f/(float)statsPanelTex.width * headerRec.width, headerRec.height - 2*paddingBlock};
+	Rectangle rec4 = {rec3.x + rec3.width + gap, headerRec.y + paddingBlock, 252.0f/(float)statsPanelTex.width * headerRec.width, headerRec.height - 2*paddingBlock};
+
+	
+	DrawEnergy(player, level, rec1);
 	// DrawCrystalsCounter(player, level, headerRec.x, headerRec.y + 30);
 	// DrawRounds(level, headerRec.x, headerRec.y + 60);
 	// DrawPlayerPortrait(headerRec.y, player);
 }
-void DrawEnergy(Player* player, Level* level, int x, int y) {
-	DrawRectangleLinesEx((Rectangle) {x, y, windowWidth/6, 24}, 5.0F, BLACK);
-	DrawRectangle(x+5, y+5, (windowWidth/6 - 5.0 * 2) * player->energy / level->maxEnergy, 24 - 5 - 5, YELLOW);
-	DrawText(TextFormat("ENERGIA: %d", player->energy), x + 30 + windowWidth/6, y, 20, BLACK);
-}
+
 void DrawCrystalsCounter(Player* player, Level* level, int x, int y) {
 	DrawText(TextFormat("CRISTAIS: %d/%d", player->crystals, level->minCrystals), x, y, 20, BLACK);
 }
@@ -84,14 +136,10 @@ void finishGame() {
 }
 
 void DrawEndStats(Player* player, Rectangle endPanel) {
-	int panelWidth = endPanel.width/1.2;
-	int panelHeight = (float)((float)statsPanelTex.height/(float)statsPanelTex.width) * panelWidth;
-	int panelX = windowWidth/2 - panelWidth/2;
-	//int panelY = endPanel.y + endPanel.height/10;
-	int panelY = windowHeight/2 - panelHeight/2 - endPanel.height/5.7;
+	Rectangle panelRec = {windowWidth/2 - (endPanel.width/1.2)/2, windowHeight/2 - ((float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width/1.2))/2 - endPanel.height/5.7, endPanel.width/1.2, (float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width/1.2)};
 
 	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
-    Rectangle dest   = { (float) panelX, (float) panelY, (float) panelWidth, panelHeight };
+    Rectangle dest = panelRec;
     DrawTexturePro(statsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 }
 
