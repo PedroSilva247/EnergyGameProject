@@ -77,27 +77,34 @@ int isWalkable(Map* map, int x, int y) {
     return 1;
 }
 
-void movePlayer(char axis, int step, Map* map, Player* player) {
+void movePlayer(char axis, int step, Level* level, Player* player) {
     int x = player->x;
     int y = player->y;
 
+    bool move = false;
+
     if(player->energy > 0) {
         if(axis == 'x') {
-            if(isWalkable(map, x + step, y)) {
+            if(isWalkable(level->map, x + step, y)) {
                 player->x += step;
+                move = true;
             } else {
                 //DrawText("Obstaculo no Caminho", ) //colocar as coordenadas
                 return;
             }
         } else if(axis == 'y') {
-            if(isWalkable(map, x, y + step)) {
+            if(isWalkable(level->map, x, y + step)) {
                 player->y += step;
+                move = true;
             } else {
                 //DrawText("Obstaculo no Caminho", ) //colocar as coordenadas
                 return;
             }
         }
         player->energy--;
+    }
+    if(move) {
+        level->round++;
     }
 
     if(player->energy <= 0) {

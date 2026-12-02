@@ -41,7 +41,7 @@ ControlKeys* createControlKeys(int keyUp, int keyLeft, int keyDown, int keyRight
 
 void updatePlayer(Player* player);
 
-void movePlayer(char axis, int step, Map* map, Player* player);
+void movePlayer(char axis, int step, Level* level, Player* player);
 
 char verifyPlayerTile(Player* player, Map* map);
 

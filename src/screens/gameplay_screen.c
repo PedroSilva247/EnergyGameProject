@@ -33,7 +33,7 @@ float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight)
 }
 
 void DrawEnergy(Player* player, Level* level, Rectangle rec) {
-	float padding = rec.width * 0.05f;
+	float padding = rec.height * 0.15f;
 	float gap = padding;
 	float lineThink = rec.width * 0.007f;
 
@@ -65,6 +65,25 @@ void DrawEnergy(Player* player, Level* level, Rectangle rec) {
 	DrawTextEx(fontDefault, energyText, (Vector2) {(energyBarAndNumber.x + energyBarAndNumber.width/2) - (textSize.x/2), outlineBar.y + outlineBar.height + padding}, fontSize, spacing, WHITE);
 }
 
+void DrawRounds(int rounds, Rectangle rec){
+	float padding = rec.height * 0.15f;
+
+	float textFontSize = CalculateFontSizeByHeight(fontDefault, "TURNOS", (rec.height - 2*padding) * 0.25);
+	float textSpacing = textFontSize/15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, "TURNOS", textFontSize, textSpacing);
+
+	float numberFontSize = CalculateFontSizeByHeight(fontDefault, "TURNOS", (rec.height - 2*padding) * 0.75 - padding);
+	float numberSpacing = numberFontSize/15.0f;
+	const char* numberStr = TextFormat("%d", rounds); 
+
+	Vector2 numberSize = MeasureTextEx(fontDefault, numberStr, numberFontSize, numberSpacing);
+
+	DrawTextEx(fontDefault, "TURNOS", (Vector2) {(rec.x + rec.width/2) - textSize.x/2, rec.y + padding}, textFontSize, textSpacing, WHITE);
+	DrawTextEx(fontDefault, numberStr, (Vector2) {(rec.x + rec.width/2) - numberSize.x/2, rec.y + 2*padding + textSize.y}, numberFontSize, numberSpacing, WHITE);
+}
+
+
 void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
     Rectangle dest = headerRec;
@@ -82,7 +101,7 @@ void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 	
 	DrawEnergy(player, level, rec1);
 	// DrawCrystalsCounter(player, level, headerRec.x, headerRec.y + 30);
-	// DrawRounds(level, headerRec.x, headerRec.y + 60);
+	DrawRounds(level->round, rec2);
 	// DrawPlayerPortrait(headerRec.y, player);
 }
 
@@ -90,9 +109,6 @@ void DrawCrystalsCounter(Player* player, Level* level, int x, int y) {
 	DrawText(TextFormat("CRISTAIS: %d/%d", player->crystals, level->minCrystals), x, y, 20, BLACK);
 }
 
-void DrawRounds(Level * level, int x, int y){
-	DrawText(TextFormat("Turnos: %d", level->round), x, y, 20, BLACK);
-}
 
 void DrawRestart(void) {
 	DrawText("Reiniciar [R]", 10, GetScreenHeight() - 30, 20, BLACK);
@@ -223,21 +239,21 @@ void verifyKeyboardPause() {
 	}
 }
 
-void verifyKeyboardGameplay(Player* player, Map* map) {
+void verifyKeyboardGameplay(Player* player, Level* level) {
     if (IsKeyPressed(player->controlKeys->keyDown)){
-        movePlayer('y', 1, map, player);
+        movePlayer('y', 1, level, player);
         player->direction = DIR_DOWN;
     }
     if (IsKeyPressed(player->controlKeys->keyUp)){
-        movePlayer('y', -1, map, player);
+        movePlayer('y', -1, level, player);
         player->direction = DIR_UP;
     }
     if (IsKeyPressed(player->controlKeys->keyRight)){
-        movePlayer('x', 1, map, player);
+        movePlayer('x', 1, level, player);
         player->direction = DIR_RIGHT;
     }
     if (IsKeyPressed(player->controlKeys->keyLeft)){
-        movePlayer('x', -1, map, player);
+        movePlayer('x', -1, level, player);
         player->direction = DIR_LEFT;
     }  
 	if (IsKeyPressed(KEY_ESCAPE)){
@@ -273,8 +289,6 @@ void DrawPlayerPortrait(int headerY, Player* player) {
 
 
 void DrawGameplayScreen(Level* level, Player* player) {
-	int oldX = player->x;
-	int oldY = player->y;
 	bool isFinishLineOpened = false;
 
 	Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.2)/2, windowHeight/2 - ((float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * (windowWidth/1.2))/2, windowWidth/1.2, (float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * (windowWidth/1.2)};
@@ -306,9 +320,7 @@ void DrawGameplayScreen(Level* level, Player* player) {
 		
 	}
 	
-	if (player->x != oldX || player->y != oldY) {
-		level->round++;	
-	}
+	
 	DrawBackground(1);
 	DrawBackgroundDarkFilter();
 
@@ -344,7 +356,7 @@ void DrawGameplayScreen(Level* level, Player* player) {
 			verifyKeyboardScreen();
 			break;
 		case SCREEN_GAMEPLAY_GAMEPLAY:
-			verifyKeyboardGameplay(player, level->map);
+			verifyKeyboardGameplay(player, level);
 			break;	
 	}
 
