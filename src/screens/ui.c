@@ -36,6 +36,7 @@ Texture2D iconBlindnessTex;
 Texture2D iconInvisibilityTex;
 Texture2D statsPanelTex;
 Texture2D energyIconTex;
+Texture2D crystalIconTex;
 
 float defaultCenterButtonX;
 float defaultCenterButtonY;
@@ -126,6 +127,9 @@ void LoadUITexturePack() {
 
     energyIconTex = LoadTexture("resources/uiTextures/energy_icon.png");
     SetTextureFilter(energyIconTex, TEXTURE_FILTER_POINT);
+
+    crystalIconTex = LoadTexture("resources/uiTextures/crystal_icon.png");
+    SetTextureFilter(energyIconTex, TEXTURE_FILTER_POINT);
 }
 
 void UnloadUITextures(void) {
@@ -146,6 +150,7 @@ void UnloadUITextures(void) {
     UnloadTexture(playerPortraitInvisibleTex);
     UnloadTexture(playerPortraitBlindInvisibleTex);
     UnloadTexture(energyIconTex);
+    UnloadTexture(crystalIconTex);
 }
 
 void DrawBackground(int n) {

@@ -26,6 +26,7 @@ extern Texture2D iconBlindnessTex;
 extern Texture2D iconInvisibilityTex;
 extern Texture2D statsPanelTex;
 extern Texture2D energyIconTex;
+extern Texture2D crystalIconTex;
 
 
 

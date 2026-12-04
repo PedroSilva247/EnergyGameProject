@@ -62,7 +62,7 @@ void DrawEnergy(Player* player, Level* level, Rectangle rec) {
 	DrawRectangleRec(backgroundBar, BROWN_PANELS);
 	DrawRectangleRec(yellowBar, YELLOW_ENERGY);
 
-	DrawTextEx(fontDefault, energyText, (Vector2) {(energyBarAndNumber.x + energyBarAndNumber.width/2) - (textSize.x/2), outlineBar.y + outlineBar.height + padding}, fontSize, spacing, WHITE);
+	DrawTextEx(fontDefault, energyText, (Vector2) {(energyBarAndNumber.x + energyBarAndNumber.width/2) - (textSize.x/2), outlineBar.y + outlineBar.height + padding}, fontSize, spacing, TEXT_COLOR);
 }
 
 void DrawRounds(int rounds, Rectangle rec){
@@ -79,10 +79,55 @@ void DrawRounds(int rounds, Rectangle rec){
 
 	Vector2 numberSize = MeasureTextEx(fontDefault, numberStr, numberFontSize, numberSpacing);
 
-	DrawTextEx(fontDefault, "TURNOS", (Vector2) {(rec.x + rec.width/2) - textSize.x/2, rec.y + padding}, textFontSize, textSpacing, WHITE);
-	DrawTextEx(fontDefault, numberStr, (Vector2) {(rec.x + rec.width/2) - numberSize.x/2, rec.y + 2*padding + textSize.y}, numberFontSize, numberSpacing, WHITE);
+	DrawTextEx(fontDefault, "TURNOS", (Vector2) {(rec.x + rec.width/2) - textSize.x/2, rec.y + padding}, textFontSize, textSpacing, TEXT_COLOR);
+	DrawTextEx(fontDefault, numberStr, (Vector2) {(rec.x + rec.width/2) - numberSize.x/2, rec.y + 2*padding + textSize.y}, numberFontSize, numberSpacing, TEXT_COLOR);
 }
+void DrawPlayerPortrait(Player* player, Rectangle rec) {
+	int padding = rec.height * 0.075f;
 
+    bool isBlind = hasPlayerEffect(player, "blindness");
+    bool isInvisible = hasPlayerEffect(player, "invisibility");
+
+
+    Texture2D tex = playerPortraitTex;
+    if (isBlind && isInvisible){
+        tex = playerPortraitBlindInvisibleTex;
+    }
+    else if (isBlind){
+        tex = playerPortraitBlindTex;
+    }
+    else if (isInvisible){
+        tex = playerPortraitInvisibleTex;
+    }
+
+    Rectangle source = { 0, 0, (float)playerPortraitTex.width, (float)playerPortraitTex.height };
+
+    Rectangle dest   = { rec.x + rec.width/2 - ((float)((float)playerPortraitTex.width/(float)playerPortraitTex.height) * (rec.height - 2*padding))/2, rec.y + padding, (float)((float)playerPortraitTex.width/(float)playerPortraitTex.height) * (rec.height - 2*padding), rec.height - 2*padding};
+
+
+    DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+}
+void DrawCrystalsCounter(Player* player, Level* level, Rectangle rec) {
+	float padding = rec.height * 0.15f;
+	float gap = padding;
+
+	
+
+	Rectangle sourceIcon = { 0, 0, (float)crystalIconTex.width, (float)crystalIconTex.height };
+	Rectangle destIcon = {rec.x + padding, rec.y + padding, ((float)crystalIconTex.width/(float)crystalIconTex.height)*rec.height - 2*padding, rec.height - 2*padding};
+	DrawTexturePro(crystalIconTex, sourceIcon, destIcon, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	Rectangle crystalNumber = {destIcon.x + destIcon.width, rec.y + 1.5*padding, (rec.x + rec.width - padding) - (destIcon.x + destIcon.width + gap), rec.height - 3*padding};
+	
+	const char* crystalText = TextFormat("%d/%d", player->crystals, level->minCrystals);
+	float fontSize = CalculateFontSizeByHeight(fontDefault, crystalText, crystalNumber.height);
+	float spacing = fontSize/15.0f;
+
+
+	Vector2 textSize = MeasureTextEx(fontDefault, crystalText, fontSize, spacing);
+
+	DrawTextEx(fontDefault, crystalText, (Vector2) {(crystalNumber.x + crystalNumber.width/2) - (textSize.x/2), crystalNumber.y}, fontSize, spacing, TEXT_COLOR);
+}
 
 void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
@@ -100,14 +145,12 @@ void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 
 	
 	DrawEnergy(player, level, rec1);
-	// DrawCrystalsCounter(player, level, headerRec.x, headerRec.y + 30);
 	DrawRounds(level->round, rec2);
-	// DrawPlayerPortrait(headerRec.y, player);
+	DrawPlayerPortrait(player, rec3);
+	DrawCrystalsCounter(player, level, rec4);
 }
 
-void DrawCrystalsCounter(Player* player, Level* level, int x, int y) {
-	DrawText(TextFormat("CRISTAIS: %d/%d", player->crystals, level->minCrystals), x, y, 20, BLACK);
-}
+
 
 
 void DrawRestart(void) {
@@ -259,32 +302,6 @@ void verifyKeyboardGameplay(Player* player, Level* level) {
 	if (IsKeyPressed(KEY_ESCAPE)){
         currentScreenGameplay = SCREEN_GAMEPLAY_PAUSE;
     }  
-}
-
-void DrawPlayerPortrait(int headerY, Player* player) {
-
-    bool isBlind = hasPlayerEffect(player, "blindness");
-    bool isInvisible = hasPlayerEffect(player, "invisibility");
-
-    float widthPortrait = windowWidth / 10;
-    float heightPortrait = (playerPortraitTex.height / playerPortraitTex.width) * widthPortrait;
-
-    Texture2D tex = playerPortraitTex;
-    if (isBlind && isInvisible){
-        tex = playerPortraitBlindInvisibleTex;
-    }
-    else if (isBlind){
-        tex = playerPortraitBlindTex;
-    }
-    else if (isInvisible){
-        tex = playerPortraitInvisibleTex;
-    }
-    Rectangle source = { 0, 0, (float)playerPortraitTex.width, (float)playerPortraitTex.height };
-
-    Rectangle dest   = { windowWidth / 2 - widthPortrait/ 2,  headerY, widthPortrait , heightPortrait};
-
-
-    DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 }
 
 
