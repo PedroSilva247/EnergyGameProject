@@ -9,13 +9,6 @@
 
 static Texture2D blindnessFadeTex;
 
-void applyPlayerEffect(Player* player, const char* effect) {
-    if(player->nEffects < MAX_EFFECTS) {
-        strcpy(player->effects[player->nEffects], effect);
-        player->nEffects++;
-    }
-}
-
 bool hasPlayerEffect(Player* player, const char* effect) {
     for(int i = 0; i < player->nEffects; i++) {
         if(strcmp(player->effects[i], effect) == 0) {
@@ -24,6 +17,16 @@ bool hasPlayerEffect(Player* player, const char* effect) {
     }
     return false;
 }
+
+void applyPlayerEffect(Player* player, const char* effect) {
+    if(player->nEffects < MAX_EFFECTS) {
+        if(!hasPlayerEffect(player, effect)) {
+            strcpy(player->effects[player->nEffects], effect);
+            player->nEffects++;
+        }
+    }
+}
+
 
 void DrawBlindness(int mapWidth, int mapHeight, int playerX, int playerY, Vector2* playerPositionPixel) {
     float currentX = (float)startMapX;

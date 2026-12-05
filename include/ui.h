@@ -71,6 +71,8 @@ void LoadUITexturePack();
 
 void UnloadUITextures(void);
 
+float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight);
+
 void DrawBackground(int n);
 
 void DrawBackgroundDarkFilter();

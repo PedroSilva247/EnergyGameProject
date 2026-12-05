@@ -19,18 +19,7 @@ static int confirmingrestart = 0;
 
 ScreenGameplay currentScreenGameplay = SCREEN_GAMEPLAY_GAMEPLAY;
 
-float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight) {
-    float baseSize = 100.0f;
-    float spacing = 1.0f;
-    
-    Vector2 textSize = MeasureTextEx(font, text, baseSize, spacing);
-    
-    if (textSize.y == 0) return targetHeight;
-    
-    float finalFontSize = (targetHeight / textSize.y) * baseSize;
-    
-    return finalFontSize;
-}
+
 
 void DrawEnergy(Player* player, Level* level, Rectangle rec) {
 	float padding = rec.height * 0.15f;
@@ -195,7 +184,7 @@ void finishGame() {
 }
 
 void DrawEndStats(Player* player, Rectangle endPanel) {
-	Rectangle panelRec = {windowWidth/2 - (endPanel.width/1.2)/2, windowHeight/2 - ((float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width/1.2))/2 - endPanel.height/5.7, endPanel.width/1.2, (float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width/1.2)};
+	Rectangle panelRec = {windowWidth/2 - (endPanel.width*0.8)/2, windowHeight/2 - ((float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width*0.8))/2 - endPanel.height/5.7, endPanel.width*0.8, (float)((float)statsPanelTex.height/(float)statsPanelTex.width) * (endPanel.width*0.8)};
 
 	Rectangle source = { 0, 0, (float)statsPanelTex.width, (float)statsPanelTex.height };
     Rectangle dest = panelRec;
@@ -204,7 +193,7 @@ void DrawEndStats(Player* player, Rectangle endPanel) {
 
 void DrawEndPanel(Player* player, bool win) {
 	Texture2D tex = win ? victoryPanelTex : defeatPanelTex;
-
+	
 	Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.35)/2, windowHeight/2 - ((float)((float)tex.height/(float)tex.width) * (windowWidth/1.35))/2, windowWidth/1.35, (float)((float)tex.height/(float)tex.width) * (windowWidth/1.35)};
 	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)tex.width/(float)tex.height) * (windowHeight/1.35))/2, windowHeight/2 - (windowHeight/1.35)/2, (float)((float)tex.width/(float)tex.height) * (windowHeight/1.35), windowHeight/1.35};
 	Rectangle panelRec;
@@ -213,18 +202,25 @@ void DrawEndPanel(Player* player, bool win) {
 	} else {
 		panelRec = panelRecBasedWidth;
 	}
-
+	
 	Rectangle source = { 0, 0, (float)tex.width, (float)tex.height };
     Rectangle dest   = panelRec;
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+	
+	float paddingInline = panelRec.width*0.13f;
+	float widthUnit = (float)(panelRec.width - 2*paddingInline)/10.0f;
+
+	float buttonsY = panelRec.y + panelRec.height - (panelRec.height*0.25f);
+	float buttonsWidth = 3.0f * widthUnit;
+	float buttonsHeight = (float)((float)buttonTex.height/(float)buttonTex.width)*buttonsWidth;
 
 	if(win){
-		updateButton(endGameplayScreenButtons[0], (Rectangle) {defaultCenterButtonX - defaultButtonSize.x - defaultButtonGap, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
-		updateButton(endGameplayScreenButtons[1], (Rectangle) {defaultCenterButtonX, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
-		updateButton(endGameplayScreenButtons[2], (Rectangle) {defaultCenterButtonX + defaultButtonSize.x + defaultButtonGap, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
+		updateButton(endGameplayScreenButtons[0], (Rectangle) {panelRec.x + paddingInline + 0.3f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[1], (Rectangle) {panelRec.x + panelRec.width/2 - buttonsWidth/2, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[2], (Rectangle) {panelRec.x + panelRec.width - paddingInline - 0.3f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
 	} else {
-		updateButton(endGameplayScreenButtons[0], (Rectangle) {defaultCenterButtonX - defaultButtonSize.x/2 - defaultButtonGap/2, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
-		updateButton(endGameplayScreenButtons[1], (Rectangle) {defaultCenterButtonX + defaultButtonSize.x/2 + defaultButtonGap/2, buttonEndGameplayScreenY, defaultButtonSize.x, defaultButtonSize.y});
+		updateButton(endGameplayScreenButtons[0], (Rectangle) {panelRec.x + paddingInline + 1.5f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[1], (Rectangle) {panelRec.x + panelRec.width - paddingInline - 1.5f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
 		updateButton(endGameplayScreenButtons[2], (Rectangle) {0, 0, 0, 0});
 	}
 
@@ -258,9 +254,21 @@ void DrawPausePanel() {
     Rectangle dest   = panelRec;
     DrawTexturePro(pausePanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
-	updateButton(pauseGameplayScreenButtons[0], (Rectangle) {defaultCenterButtonX, defaultCenterButtonY - 2*defaultButtonGap - defaultButtonSize.y + windowHeight/30, defaultButtonSize.x, defaultButtonSize.y});
-	updateButton(pauseGameplayScreenButtons[1], (Rectangle) {defaultCenterButtonX, defaultCenterButtonY + windowHeight/30, defaultButtonSize.x, defaultButtonSize.y});
-	updateButton(pauseGameplayScreenButtons[2], (Rectangle) {defaultCenterButtonX, defaultCenterButtonY + 2*defaultButtonGap + defaultButtonSize.y + windowHeight/30, defaultButtonSize.x, defaultButtonSize.y});
+	float paddingTop = panelRec.height*0.226f;
+	float paddingBottom = panelRec.height*0.095f;
+
+	float panelRecUsefulHeight = panelRec.height - paddingTop - paddingBottom;
+
+	float heightUnit = panelRecUsefulHeight/10.0f;
+
+	float buttonsHeight = 1.65f * heightUnit;
+	float buttonsWidth = (float)((float)buttonTex.width/(float)buttonTex.height)*buttonsHeight;
+	float buttonsX = panelRec.x + panelRec.width/2.0f - buttonsWidth/2;
+
+
+	updateButton(pauseGameplayScreenButtons[0], (Rectangle) {buttonsX, panelRec.y + paddingTop + 1.5f*heightUnit, buttonsWidth, buttonsHeight});
+	updateButton(pauseGameplayScreenButtons[1], (Rectangle) {buttonsX, panelRec.y + paddingTop + panelRecUsefulHeight/2.0f - buttonsHeight/2.0f, buttonsWidth, buttonsHeight});
+	updateButton(pauseGameplayScreenButtons[2], (Rectangle) {buttonsX, panelRec.y + panelRec.height - paddingBottom -  1.5f*heightUnit - buttonsHeight, buttonsWidth, buttonsHeight});
 
 	for(int i = 0; i < countPauseGameplayScreenButtons; i++) {
 		DrawButton(pauseGameplayScreenButtons[i]);

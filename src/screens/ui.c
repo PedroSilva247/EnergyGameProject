@@ -153,6 +153,19 @@ void UnloadUITextures(void) {
     UnloadTexture(crystalIconTex);
 }
 
+float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight) {
+    float baseSize = 100.0f;
+    float spacing = 1.0f;
+    
+    Vector2 textSize = MeasureTextEx(font, text, baseSize, spacing);
+    
+    if (textSize.y == 0) return targetHeight;
+    
+    float finalFontSize = (targetHeight / textSize.y) * baseSize;
+    
+    return finalFontSize;
+}
+
 void DrawBackground(int n) {
     Texture2D backgroundTex;
     switch (n) {
@@ -233,7 +246,7 @@ void createButtons() {
 
     // GAMEPLAY END
 
-    Button* playAgainEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonTex.width/2 - defaultButtonGap - buttonTex.width, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, playSameLevel, "DENOVO");
+    Button* playAgainEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonTex.width/2 - defaultButtonGap - buttonTex.width, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, playSameLevel, "DE NOVO");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = playAgainEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
@@ -273,17 +286,18 @@ void DrawButtonFrame(Rectangle* rec, bool hover) {
 }
 
 void DrawButtonText(Button* button) {
-    Vector2 textSize = MeasureTextEx(fontDefault, button->str, buttonTextSize, 2);
+    float fontSize = CalculateFontSizeByHeight(fontDefault, button->str, button->rec->height * 0.45f);
+    Vector2 textSize = MeasureTextEx(fontDefault, button->str, fontSize, 2);
 
     Vector2 textPositionPixel;
     textPositionPixel.x = button->rec->x + (button->rec->width / 2.0f) - (textSize.x / 2.0f);
     textPositionPixel.y = button->rec->y + (button->rec->height / 2.0f) - (textSize.y / 2.0f);
 
-    DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x + 2, textPositionPixel.y + 2}, buttonTextSize, 2, TEXT_SHADOW_COLOR);
+    DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x + 2, textPositionPixel.y + 2}, fontSize, 2, TEXT_SHADOW_COLOR);
     if(button->hover) {
-        DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x, textPositionPixel.y}, buttonTextSize, 2, TEXT_COLOR_HOVER);
+        DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x, textPositionPixel.y}, fontSize, 2, TEXT_COLOR_HOVER);
     } else {
-        DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x, textPositionPixel.y}, buttonTextSize, 2, TEXT_COLOR);
+        DrawTextEx(fontDefault, button->str, (Vector2) {textPositionPixel.x, textPositionPixel.y}, fontSize, 2, TEXT_COLOR);
     }
 }
 
