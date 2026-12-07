@@ -10,8 +10,8 @@ extern Texture2D backgroundGreenTreesTex;
 extern Texture2D backgroundColorfulTreesTex;
 extern Texture2D backgroundDarkTreesTex;
 extern Texture2D logoTex;
-extern Texture2D buttonTex;
-extern Texture2D buttonHoverTex;
+extern Texture2D buttonLightTex;
+extern Texture2D buttonLightHoverTex;
 extern Texture2D simplePanel;
 extern Texture2D victoryPanelTex;
 extern Texture2D defeatPanelTex;
@@ -27,6 +27,12 @@ extern Texture2D iconInvisibilityTex;
 extern Texture2D statsPanelTex;
 extern Texture2D energyIconTex;
 extern Texture2D crystalIconTex;
+extern Texture2D statsPanelVictoryTex;
+extern Texture2D statsPanelDefeatTex;
+extern Texture2D roundIconTex;
+extern Texture2D buttonDarkTex;
+extern Texture2D buttonDarkHoverTex;
+extern Texture2D statsPanel;
 
 
 
@@ -88,11 +94,11 @@ Button* createButton(Rectangle rec, void (*func) (void), char* str);
 
 void createButtons();
 
-void DrawButtonFrame(Rectangle* rec, bool hover);
+void DrawButtonFrame(Rectangle* rec,Texture2D* buttonTexture, Texture2D* buttonHoverTexture, bool hover);
 
 void DrawButtonText(Button* button);
 
-void DrawButton(Button* button);
+void DrawButton(Button* button, Texture2D* buttonTexture, Texture2D* buttonHoverTexture);
 
 void updateButton(Button* button, Rectangle rec);
 

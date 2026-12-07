@@ -20,8 +20,8 @@ Texture2D backgroundGreenTreesTex;
 Texture2D backgroundColorfulTreesTex;
 Texture2D backgroundDarkTreesTex;
 Texture2D logoTex;
-Texture2D buttonTex;
-Texture2D buttonHoverTex;
+Texture2D buttonLightTex;
+Texture2D buttonLightHoverTex;
 Texture2D simplePanel;
 Texture2D victoryPanelTex;
 Texture2D defeatPanelTex;
@@ -34,9 +34,15 @@ Texture2D playerPortraitInvisibleTex;
 Texture2D playerPortraitBlindInvisibleTex;
 Texture2D iconBlindnessTex;
 Texture2D iconInvisibilityTex;
-Texture2D statsPanelTex;
 Texture2D energyIconTex;
 Texture2D crystalIconTex;
+Texture2D statsPanelTex;
+Texture2D statsPanelVictoryTex;
+Texture2D statsPanelDefeatTex;
+Texture2D roundIconTex;
+Texture2D buttonDarkTex;
+Texture2D buttonDarkHoverTex;
+Texture2D statsPanel;
 
 float defaultCenterButtonX;
 float defaultCenterButtonY;
@@ -80,11 +86,11 @@ void LoadUITexturePack() {
     logoTex = LoadTexture("resources/uiTextures/logo.png");
     SetTextureFilter(logoTex, TEXTURE_FILTER_POINT);
 
-    buttonTex = LoadTexture("resources/uiTextures/button.png");
-    SetTextureFilter(buttonTex, TEXTURE_FILTER_POINT);
+    buttonLightTex = LoadTexture("resources/uiTextures/button_light.png");
+    SetTextureFilter(buttonLightTex, TEXTURE_FILTER_POINT);
 
-    buttonHoverTex = LoadTexture("resources/uiTextures/button_hover.png");
-    SetTextureFilter(buttonHoverTex, TEXTURE_FILTER_POINT);
+    buttonLightHoverTex = LoadTexture("resources/uiTextures/button_light_hover.png");
+    SetTextureFilter(buttonLightHoverTex, TEXTURE_FILTER_POINT);
 
     simplePanel = LoadTexture("resources/uiTextures/simple_panel.png");
     SetTextureFilter(simplePanel, TEXTURE_FILTER_POINT);
@@ -122,14 +128,29 @@ void LoadUITexturePack() {
     iconInvisibilityTex = LoadTexture("resources/uiTextures/icone_invisivel.png");
     SetTextureFilter(iconInvisibilityTex, TEXTURE_FILTER_POINT);
 
-    statsPanelTex = LoadTexture("resources/uiTextures/stats_panel.png");
-    SetTextureFilter(statsPanelTex, TEXTURE_FILTER_POINT);
-
     energyIconTex = LoadTexture("resources/uiTextures/energy_icon.png");
     SetTextureFilter(energyIconTex, TEXTURE_FILTER_POINT);
 
     crystalIconTex = LoadTexture("resources/uiTextures/crystal_icon.png");
-    SetTextureFilter(energyIconTex, TEXTURE_FILTER_POINT);
+    SetTextureFilter(crystalIconTex, TEXTURE_FILTER_POINT);
+
+    roundIconTex = LoadTexture("resources/uiTextures/round_icon.png");
+    SetTextureFilter(roundIconTex, TEXTURE_FILTER_POINT);
+
+    statsPanelVictoryTex = LoadTexture("resources/uiTextures/stats_panel_victory.png");
+    SetTextureFilter(statsPanelVictoryTex, TEXTURE_FILTER_POINT);
+
+    statsPanelTex = LoadTexture("resources/uiTextures/stats_panel.png");
+    SetTextureFilter(statsPanelTex, TEXTURE_FILTER_POINT);
+
+    statsPanelDefeatTex = LoadTexture("resources/uiTextures/stats_panel_defeat.png");
+    SetTextureFilter(statsPanelDefeatTex, TEXTURE_FILTER_POINT);
+
+    buttonDarkTex = LoadTexture("resources/uiTextures/button_dark.png");
+    SetTextureFilter(buttonDarkTex, TEXTURE_FILTER_POINT);
+
+    buttonDarkHoverTex = LoadTexture("resources/uiTextures/button_dark_hover.png");
+    SetTextureFilter(buttonDarkHoverTex, TEXTURE_FILTER_POINT);
 }
 
 void UnloadUITextures(void) {
@@ -151,6 +172,14 @@ void UnloadUITextures(void) {
     UnloadTexture(playerPortraitBlindInvisibleTex);
     UnloadTexture(energyIconTex);
     UnloadTexture(crystalIconTex);
+    UnloadTexture(roundIconTex);
+    UnloadTexture(statsPanelTex);
+    UnloadTexture(statsPanelVictoryTex);
+    UnloadTexture(statsPanelDefeatTex);
+    UnloadTexture(buttonLightTex);
+    UnloadTexture(buttonLightHoverTex);
+    UnloadTexture(buttonDarkTex);
+    UnloadTexture(buttonDarkHoverTex);
 }
 
 float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight) {
@@ -240,21 +269,21 @@ Button* createButton(Rectangle rec, void (*func) (void), char* str) {
 
 void createButtons() {
     // START
-    Button* startButton = createButton((Rectangle) {windowWidth/2 - buttonTex.width/2, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, goToMenu, "JOGAR");
+    Button* startButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, goToMenu, "JOGAR");
 	startScreenButtons[countStartScreenButtons] = startButton;
 	countStartScreenButtons++;
 
     // GAMEPLAY END
 
-    Button* playAgainEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonTex.width/2 - defaultButtonGap - buttonTex.width, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, playSameLevel, "DE NOVO");
+    Button* playAgainEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2 - defaultButtonGap - buttonLightTex.width, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, playSameLevel, "DE NOVO");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = playAgainEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
-    Button* backToMenuEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonTex.width/2, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, backToMenu, "MENU");
+    Button* backToMenuEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, backToMenu, "MENU");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = backToMenuEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
-    Button* playNextLevelEndGameplayButton = createButton((Rectangle) {windowWidth/2 + buttonTex.width/2 + defaultButtonGap, windowHeight - windowHeight/3, buttonTex.width, buttonTex.height}, playNextLevel, "PROXIMA");
+    Button* playNextLevelEndGameplayButton = createButton((Rectangle) {windowWidth/2 + buttonLightTex.width/2 + defaultButtonGap, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, playNextLevel, "PROXIMA");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = playNextLevelEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
@@ -273,12 +302,12 @@ void createButtons() {
 	countPauseGameplayScreenButtons++;
 }
 
-void DrawButtonFrame(Rectangle* rec, bool hover) {
+void DrawButtonFrame(Rectangle* rec, Texture2D* buttonTexture, Texture2D* buttonHoverTexture, bool hover) {
     Texture2D frameTex;
     if(hover) {
-        frameTex = buttonHoverTex;
+        frameTex = *buttonHoverTexture;
     } else {
-        frameTex = buttonTex;
+        frameTex = *buttonTexture;
     }
     Rectangle source = { 0, 0, (float)frameTex.width, (float)frameTex.height }; //altura do png e largura
     Rectangle dest   = { (float)rec->x, (float)rec->y, (float)rec->width, (float)rec->height }; //preencher o tile
@@ -308,11 +337,11 @@ void updateButton(Button* button, Rectangle rec) {
     button->rec->height = rec.height;
 }
 
-void DrawButton(Button* button) {
-    //button->rec->x = windowWidth/2 - buttonTex.width/2;
+void DrawButton(Button* button, Texture2D* buttonTexture, Texture2D* buttonHoverTexture) {
+    //button->rec->x = windowWidth/2 - buttonLightTex.width/2;
     //button->rec->y = windowHeight - windowHeight/3;
     if(button->rec->width > 0 && button->rec->height > 0) {
-        DrawButtonFrame(button->rec, button->hover);
+        DrawButtonFrame(button->rec, buttonTexture, buttonHoverTexture, button->hover);
         DrawButtonText(button);
     }
 }
