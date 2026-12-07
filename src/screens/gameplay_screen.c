@@ -280,6 +280,19 @@ void DrawPauseScreen() {
 	DrawPausePanel();
 }
 
+void DrawMessage(char* message, Rectangle gameplayPanelRec, float paddingBlockGameplayPanel) {
+	float panelFrame = (float)(20.0f/772.0f) * gameplayPanelRec.height;
+	float usefulHeight = paddingBlockGameplayPanel - panelFrame;
+	float textPaddingBlock = 0.2f * usefulHeight;
+	float targetHeight = usefulHeight - 2*textPaddingBlock;
+	float fontSize = CalculateFontSizeByHeight(fontDefault, message, targetHeight);
+	float spacing = fontSize / 15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, message, fontSize, spacing);
+
+	DrawTextEx(fontDefault, message, (Vector2) {gameplayPanelRec.x + gameplayPanelRec.width/2 - textSize.x/2, gameplayPanelRec.y + gameplayPanelRec.height - panelFrame - textPaddingBlock - targetHeight}, fontSize, spacing, TEXT_COLOR);
+}
+
 void backToGameplay() {
 	currentScreenGameplay = SCREEN_GAMEPLAY_GAMEPLAY;
 }
@@ -325,8 +338,8 @@ void DrawGameplayScreen(Level* level, Player* player) {
 		panelRec = panelRecBasedWidth;
 	}
 
-	int panelInlinePadding = panelRec.width/((float)gameplayPanelTex.width/34);  // o numero é o padding em pixels na imagem em tamanho bruto
-	int panelBlockPadding = panelRec.height/((float)gameplayPanelTex.height/50);	// o numero é o padding em pixels na imagem em tamanho bruto
+	float panelInlinePadding = panelRec.width/((float)gameplayPanelTex.width/34.0f);  // o numero é o padding em pixels na imagem em tamanho bruto
+	float panelBlockPadding = panelRec.height/((float)gameplayPanelTex.height/50.0f);	// o numero é o padding em pixels na imagem em tamanho bruto
 
 	int headerMapDistance = panelBlockPadding/2; // espaco entre o header e o mapa
 	
@@ -356,6 +369,9 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	updateMapElements(level, player, &isFinishLineOpened);
 
 	DrawMap(level->map, isFinishLineOpened, mapSize, mapY);
+
+	DrawMessage(level->currentMessage, panelRec, panelBlockPadding);
+
 	updatePlayer(player);
 	
 	

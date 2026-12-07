@@ -6,6 +6,7 @@
 #include <raylib.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 Level* currentLevel;
 
@@ -42,6 +43,7 @@ Level* createLevel(Map* map, int initialEnergy, int maxEnergy, int minCrystals, 
     level->numLevel = numLevel;
     level->finishLineSoundPlayed = false;
     level->victorySoundPlayed = false;
+    strcpy(level->currentMessage, "");
 
 	return level;
 }

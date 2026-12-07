@@ -87,17 +87,19 @@ void movePlayer(char axis, int step, Level* level, Player* player) {
         if(axis == 'x') {
             if(isWalkable(level->map, x + step, y)) {
                 player->x += step;
+                strcpy(level->currentMessage, "");
                 move = true;
             } else {
-                //DrawText("Obstaculo no Caminho", ) //colocar as coordenadas
+                strcpy(level->currentMessage, "Obstaculo no Caminho");
                 return;
             }
         } else if(axis == 'y') {
             if(isWalkable(level->map, x, y + step)) {
                 player->y += step;
+                strcpy(level->currentMessage, "");
                 move = true;
             } else {
-                //DrawText("Obstaculo no Caminho", ) //colocar as coordenadas
+                strcpy(level->currentMessage, "Obstaculo no Caminho");
                 return;
             }
         }

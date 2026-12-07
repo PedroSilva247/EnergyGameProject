@@ -16,6 +16,7 @@ typedef struct Level {
     int numLevel;
     bool finishLineSoundPlayed;
     bool victorySoundPlayed;
+    char currentMessage[50];
 } Level;
 
 extern Level* currentLevel;
