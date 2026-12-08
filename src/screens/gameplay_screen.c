@@ -184,15 +184,59 @@ void finishGame() {
 	currentScreenGameplay = SCREEN_GAMEPLAY_END;
 }
 
+void DrawEnergyEndStatsPanel(int playerEnergy, int maxEnergy, Rectangle rec, bool win) {
+	float padding = rec.height * 0.05f;
+	float gap = padding;
+
+	Rectangle sourceIcon = { 0, 0, (float)energyIconTex.width, (float)energyIconTex.height };
+	Rectangle destIcon = {rec.x + rec.width/2 - (((float)energyIconTex.width/(float)energyIconTex.height)*(rec.height/2))/2, rec.y + padding, ((float)energyIconTex.width/(float)energyIconTex.height)*(rec.height/2), rec.height/2};
+	DrawTexturePro(energyIconTex, sourceIcon, destIcon, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	const char* energyText = TextFormat("%d/%d", playerEnergy, maxEnergy);
+	float fontSizeBasedHeight = CalculateFontSizeByHeight(fontDefault, energyText, rec.height - 2*padding - gap - destIcon.height);
+	float fontSizeBasedWidth = CalculateFontSizeByWidth(fontDefault, energyText, rec.width - 2*padding);
+
+	float fontSize = min_float(fontSizeBasedHeight, fontSizeBasedWidth);
+	float spacing = fontSize/15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, energyText, fontSize, spacing);
+
+	Color textColor = win ? TEXT_COLOR_HOVER : TEXT_COLOR;
+
+	DrawTextEx(fontDefault, energyText, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + padding + destIcon.height + gap + (rec.height - 2*padding - destIcon.height - gap)/2 - textSize.y/2}, fontSize, spacing, textColor);
+}
+
 void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
+	Texture2D endStatsPanelTex;
+	if (win) {
+		endStatsPanelTex = statsPanelVictoryTex;
+	} else {
+		endStatsPanelTex = statsPanelDefeatTex;
+	}
+	
+	float endPanelPaddingBlock = endPanel.height*((96.0f + 8.0f)/424.0f);
+	float endPanelPaddingInline = endPanel.width*((40.0f + 8.0f)/520.0f);
 
-	Texture2D endStatsPanelTex = statsPanelVictoryTex;
-
-	Rectangle panelRec = {windowWidth/2 - (endPanel.width*0.8)/2, windowHeight/2 - ((float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width*0.8))/2 - endPanel.height/5.7, endPanel.width*0.8, (float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width*0.8)};
-
+	Rectangle endStatsPanelRec = {endPanel.x + endPanelPaddingInline, endPanel.y + endPanelPaddingBlock, endPanel.width - 2*endPanelPaddingInline, (float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width - 2*endPanelPaddingInline)};
 	Rectangle source = { 0, 0, (float)endStatsPanelTex.width, (float)endStatsPanelTex.height };
-    Rectangle dest = panelRec;
+    Rectangle dest = endStatsPanelRec;
+
     DrawTexturePro(endStatsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	float gap = endStatsPanelRec.width*(18.0f / 424.0f);
+	float endStatsPanelPaddingBlock = endStatsPanelRec.height*(30.0f / 160.0f);
+	float endStatsPanelPaddingInline = endStatsPanelRec.width*(32.0f / 424.0f);
+
+	float recsWidth = endStatsPanelRec.width*(108.0f / 424.0f);
+	float recsHeight = endStatsPanelRec.height*(100.0f / 160.0f);
+
+	float recsY = endStatsPanelRec.y + endStatsPanelPaddingBlock;
+
+	Rectangle rec1 = {endStatsPanelRec.x + endStatsPanelPaddingInline, recsY, recsWidth, recsHeight};
+	Rectangle rec2 = {rec1.x + rec1.width + gap, recsY, recsWidth, recsHeight};
+	Rectangle rec3 = {rec2.x + rec2.width + gap, recsY, recsWidth, recsHeight};
+
+	DrawEnergyEndStatsPanel(player->energy, level->maxEnergy, rec1, win);
 }
 
 void DrawEndPanel(Player* player, Level* level, bool win) {
@@ -210,6 +254,7 @@ void DrawEndPanel(Player* player, Level* level, bool win) {
 	Rectangle source = { 0, 0, (float)tex.width, (float)tex.height };
     Rectangle dest   = panelRec;
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
 	
 	float paddingInline = panelRec.width*0.13f;
 	float widthUnit = (float)(panelRec.width - 2*paddingInline)/10.0f;

@@ -195,6 +195,19 @@ float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight)
     return finalFontSize;
 }
 
+float CalculateFontSizeByWidth(Font font, const char *text, float maxWidth) {
+    float baseSize = 100.0f;
+    float spacing = 1.0f;
+
+    Vector2 textSize = MeasureTextEx(font, text, baseSize, spacing);
+
+    if (textSize.x == 0) return maxWidth;
+
+    float finalFontSize = (maxWidth / textSize.x) * baseSize;
+
+    return finalFontSize;
+}
+
 void DrawBackground(int n) {
     Texture2D backgroundTex;
     switch (n) {
