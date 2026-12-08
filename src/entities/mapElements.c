@@ -131,7 +131,7 @@ void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {
         PlaySound(crystalSound);
 	}
 	if(verifyPlayerTile(player, level->map) == 't') {
-		hitTrap(player, level->map);
+		hitTrap(player, level);
         PlaySound(trapSound);
 	}
     if(verifyPlayerTile(player, level->map) == 'r') {
@@ -142,13 +142,17 @@ void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {
         PlaySound(randomEventSound);
 		getRandomEvent(player, level->map);
 	}
-    if(verifyPlayerTile(player, level->map) == 'f' && *isFinishLineOpened) {
-        if (!level->victorySoundPlayed) {
-            level->victorySoundPlayed = true;
-            PlaySound(victorySound);
-            StopMusicStream(gameMusic);
+    if(verifyPlayerTile(player, level->map) == 'f') {
+        if(*isFinishLineOpened) {
+            if (!level->victorySoundPlayed) {
+                level->victorySoundPlayed = true;
+                PlaySound(victorySound);
+                StopMusicStream(gameMusic);
+            }
+            finishGame();
+        } else {
+            strcpy(level->currentMessage, TextFormat("Minimo de cristais: %d", level->minCrystals));
         }
-		finishGame();
 	}
 }
 

@@ -47,7 +47,7 @@ char verifyPlayerTile(Player* player, Map* map);
 
 void getCrystal(Player* player, Map* map);
 
-void hitTrap(Player* player, Map* map);
+void hitTrap(Player* player, Level* level);
 
 void getRecover(Player* player, Level* level);
 

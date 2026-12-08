@@ -206,6 +206,50 @@ void DrawEnergyEndStatsPanel(int playerEnergy, int maxEnergy, Rectangle rec, boo
 	DrawTextEx(fontDefault, energyText, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + padding + destIcon.height + gap + (rec.height - 2*padding - destIcon.height - gap)/2 - textSize.y/2}, fontSize, spacing, textColor);
 }
 
+void DrawCrystalsEndStatsPanel(int playerCrystals, int minCrystals, Rectangle rec, bool win) {
+	float padding = rec.height * 0.05f;
+	float gap = padding;
+
+	Rectangle sourceIcon = { 0, 0, (float)crystalIconTex.width, (float)crystalIconTex.height };
+	Rectangle destIcon = {rec.x + rec.width/2 - (((float)crystalIconTex.width/(float)crystalIconTex.height)*(rec.height/2))/2, rec.y + padding, ((float)crystalIconTex.width/(float)crystalIconTex.height)*(rec.height/2), rec.height/2};
+	DrawTexturePro(crystalIconTex, sourceIcon, destIcon, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	const char* crystalText = TextFormat("%d/%d", playerCrystals, minCrystals);
+	float fontSizeBasedHeight = CalculateFontSizeByHeight(fontDefault, crystalText, rec.height - 2*padding - gap - destIcon.height);
+	float fontSizeBasedWidth = CalculateFontSizeByWidth(fontDefault, crystalText, rec.width - 2*padding);
+
+	float fontSize = min_float(fontSizeBasedHeight, fontSizeBasedWidth);
+	float spacing = fontSize/15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, crystalText, fontSize, spacing);
+
+	Color textColor = win ? TEXT_COLOR_HOVER : TEXT_COLOR;
+
+	DrawTextEx(fontDefault, crystalText, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + padding + destIcon.height + gap + (rec.height - 2*padding - destIcon.height - gap)/2 - textSize.y/2}, fontSize, spacing, textColor);
+}
+
+void DrawRoundsEndStatsPanel(int rounds, Rectangle rec, bool win) {
+	float padding = rec.height * 0.05f;
+	float gap = padding;
+
+	Rectangle sourceIcon = { 0, 0, (float)roundIconTex.width, (float)roundIconTex.height };
+	Rectangle destIcon = {rec.x + rec.width/2 - (((float)roundIconTex.width/(float)roundIconTex.height)*(rec.height/2))/2, rec.y + padding, ((float)roundIconTex.width/(float)roundIconTex.height)*(rec.height/2), rec.height/2};
+	DrawTexturePro(roundIconTex, sourceIcon, destIcon, (Vector2){ 0, 0 }, 0.0f, WHITE);
+
+	const char* roundText = TextFormat("%d", rounds);
+	float fontSizeBasedHeight = CalculateFontSizeByHeight(fontDefault, roundText, rec.height - 2*padding - gap - destIcon.height);
+	float fontSizeBasedWidth = CalculateFontSizeByWidth(fontDefault, roundText, rec.width - 2*padding);
+
+	float fontSize = min_float(fontSizeBasedHeight, fontSizeBasedWidth);
+	float spacing = fontSize/15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, roundText, fontSize, spacing);
+
+	Color textColor = win ? TEXT_COLOR_HOVER : TEXT_COLOR;
+
+	DrawTextEx(fontDefault, roundText, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + padding + destIcon.height + gap + (rec.height - 2*padding - destIcon.height - gap)/2 - textSize.y/2}, fontSize, spacing, textColor);
+}
+
 void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
 	Texture2D endStatsPanelTex;
 	if (win) {
@@ -237,6 +281,9 @@ void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
 	Rectangle rec3 = {rec2.x + rec2.width + gap, recsY, recsWidth, recsHeight};
 
 	DrawEnergyEndStatsPanel(player->energy, level->maxEnergy, rec1, win);
+	DrawCrystalsEndStatsPanel(player->crystals, level->minCrystals, rec2, win);
+	DrawRoundsEndStatsPanel(level->round, rec3, win);
+
 }
 
 void DrawEndPanel(Player* player, Level* level, bool win) {

@@ -126,12 +126,13 @@ void getCrystal(Player* player, Map* map) {
     map->grid[player->y*map->width + player->x] = 'e';
 }
 
-void hitTrap(Player* player, Map* map) {
+void hitTrap(Player* player, Level* level) {
     player->energy -= trapDamage;
     if(player->energy < 0) {
         player->energy = 0;
     }
-    map->grid[player->y*map->width + player->x] = 'e';
+    level->map->grid[player->y*level->map->width + player->x] = 'e';
+    strcpy(level->currentMessage, TextFormat("-%d de energia e efeitos positivos limpos", trapDamage));
 }
 
 void clearEffects(Player* player) {
@@ -153,6 +154,7 @@ void getRecover(Player* player, Level* level) {
     level->map->grid[player->y*level->map->width + player->x] = 'e';
 
     clearEffects(player);
+    strcpy(level->currentMessage, TextFormat("+%d de energia e efeitos negativos limpos", recoverEnergy));
 }
 
 void updatePlayer(Player* player) {
