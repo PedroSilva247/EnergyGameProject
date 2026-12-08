@@ -114,6 +114,8 @@ int main() {
 
 	//gameplayScreenToDraw = playLevel(level2);
 
+
+	LevelSquare** levelSquareList = createLevelSquareList(levels, countLevels, (Vector2) {0, 0});
 	
  
 	float unitX;
@@ -146,7 +148,7 @@ int main() {
 					DrawStartScreen();
 					break;
 				case SCREEN_MENU:
-					DrawMenuScreen(levels, countLevels);
+					DrawMenuScreen(levelSquareList, countLevels);
 					break;
 				case SCREEN_GAMEPLAY:
 					gameplayScreenToDraw->func(gameplayScreenToDraw->level, gameplayScreenToDraw->player);

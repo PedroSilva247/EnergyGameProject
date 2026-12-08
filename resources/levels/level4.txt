@@ -1,0 +1,18 @@
+13 13
+#############
+#eee#ceeeeee#
+###e###e###e#
+#c#ereteee#e#
+#e###e#####e#
+#eef#eer?eer#
+#e#########e#
+#r#eeeeteeee#
+#e#e#####e###
+#ee?etee#eee#
+#e#####e#?#e#
+#teeteeete#c#
+#############
+1 1
+98
+98
+3

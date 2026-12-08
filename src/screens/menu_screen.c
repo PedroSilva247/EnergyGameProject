@@ -48,9 +48,44 @@ void DrawLevelSquare(LevelSquare* levelSquare) {
 
 }
 
-void DrawLevelSquareList(LevelSquare** levelSquares, int countLevels) {
-    for(int i = 0; i < countLevels; i++) {
-        DrawLevelSquare(levelSquares[i]);
+void DrawLevelSquareList(LevelSquare** levelSquares, int countLevels, Rectangle rec, int columns) {
+    float paddingBlock = rec.height * 0.05f;
+    float paddingInline = rec.width * 0.05f;
+    Rectangle usefullRec = {rec.x + paddingInline, rec.y + paddingBlock, rec.width - 2*paddingInline, rec.height - 2*paddingBlock};
+    int nInlineGaps = columns-1;
+
+    float squareSize = usefullRec.width / (float)((float)columns + ((float)nInlineGaps / 2.0f));
+    float gapInline = squareSize / 2;
+
+    int lines = (int)(usefullRec.height / squareSize);
+    int nBlockGaps = lines-1;
+    if ((usefullRec.height - (lines * squareSize)) / nBlockGaps < gapInline/2) {
+        lines--;
+        nBlockGaps--;
+    }
+
+    float gapBlock = (usefullRec.height - (lines * squareSize)) / nBlockGaps;
+
+    int i = 0;
+    int j = 0;
+
+    int index = 0;
+
+    while((i*columns + j) < countLevels && i < lines) {
+        index = i*columns + j;
+        levelSquares[index]->rec->x = usefullRec.x + j*(squareSize + gapInline);
+        levelSquares[index]->rec->y = usefullRec.y + i*(squareSize + gapBlock);
+        levelSquares[index]->rec->width = squareSize;
+        levelSquares[index]->rec->height = squareSize;
+        DrawLevelSquare(levelSquares[index]);
+
+        if(j == columns-1) {
+            // break line
+            j = 0;
+            i++; 
+        } else {
+            j++;
+        }
     }
 }
 
@@ -103,7 +138,7 @@ void DrawLevelNumber(char nChar[3], int posX, int posY, bool hover) {
     }
 }
 
-void DrawMenuScreen(Level* levels[100], int countLevels) {
+void DrawMenuScreen(LevelSquare** levelSquareList, int countLevels) {
 
     Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.3)/2, windowHeight/2 - ((float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3))/2, windowWidth/1.3, (float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3)};
 	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3))/2, windowHeight/2 - (windowHeight/1.3)/2, (float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3), windowHeight/1.3};
@@ -114,13 +149,15 @@ void DrawMenuScreen(Level* levels[100], int countLevels) {
 		panelRec = panelRecBasedWidth;
 	}
 
-    LevelSquare** levelSquareList = createLevelSquareList(levels, countLevels, (Vector2) {panelRec.x + panelRec.width/13, panelRec.y + panelRec.height/9.5});
     DrawBackground(0);
     DrawBackgroundDarkFilter();
 
 
-    DrawSimplePanel(panelRec.x, panelRec.y, panelRec.width);
+    // DrawSimplePanel(panelRec.x, panelRec.y, panelRec.width);
+    DrawRectangleRec(panelRec, BLUE);
 
-    DrawLevelSquareList(levelSquareList, countLevels);
+    DrawLevelSquareList(levelSquareList, countLevels, panelRec, 5);
+
+    //DrawLevelSquareList(levelSquareList, countLevels, panelRec, 6);
     verifyMouseMenu(levelSquareList, countLevels);
 }

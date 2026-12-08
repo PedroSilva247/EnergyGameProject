@@ -1,0 +1,26 @@
+21 21
+#####################
+#e#eeee?eeee#re?etec#
+#e#e###e#e#t#e#e#e###
+#eee#tee#e#?ee#t#eee#
+#e#e###e#e#####e###t#
+#e#e#eee#t#c#eee#eee#
+#e#t#e###e#e#e#e#e###
+#e#eee#teeee#t#eeeee#
+#e###e#e###e#e#e###e#
+#t#cee#eer#e#e#c#tee#
+#e###e#e#e#e#e###e#?#
+#eetee#c#e#eeteeee#e#
+#e###e###t#e#######t#
+#ree#eeeee#eeeee#eee#
+#e#######e#e###e#e###
+#e#eeeteee#t#c#te?#e#
+#e#e###e#e#e#e#e###e#
+#ete#e#e#c#e#?ee#tee#
+#e###t#e###e#t#e#e#e#
+#eeeeeeeeeeeee#eer#f#
+#####################
+1 1
+189
+189
+7

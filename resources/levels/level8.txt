@@ -1,0 +1,22 @@
+17 17
+#################
+#eeeee#ceeec#eee#
+###e#e###e###e#e#
+#tee#tee#eeeee#r#
+#e#e###t###e###e#
+#e#reeee#r?eer?e#
+#e###t###e#####e#
+#eteee#c#eeeeeet#
+#e###e#t#e#####e#
+#eee#?#eee#eeeee#
+#e#e#e#r###e###e#
+#e#eee#eef#e#cee#
+#e#e#######e###e#
+#e#eeeeeteeteeee#
+#e#e#####e#####e#
+#eee#eeeeeeeeeet#
+#################
+1 1
+143
+143
+4

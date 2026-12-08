@@ -1,0 +1,24 @@
+19 19
+###################
+#e#eeeee#eeeeeee#e#
+#e#e#####e###t#r#t#
+#eee?teeee#e#e#tee#
+#e#####r###e#r###e#
+#teeee#e#teeeeeeee#
+#####e#e#r#######e#
+#fee#e#eee#eeeteee#
+###e#e#e###e#####e#
+#eee#eeeeeet#e#ere#
+#e#t#########e#e###
+#e#e#c#eeeeeeee?#c#
+#e#e#e#e#e#e#####e#
+#e#ee?#t#e#teeee#t#
+#e#e###e#e#####t#e#
+#eeeee#e#eeeec#ee?#
+#e###e#e###e#####e#
+#eec#eetec#eeeeeee#
+###################
+1 1
+207
+207
+5

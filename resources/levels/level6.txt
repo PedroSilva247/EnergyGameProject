@@ -1,0 +1,20 @@
+15 15
+###############
+#e#c#eetreetee#
+#e#e#r###e###e#
+#e#?et#eee#c#e#
+#e#e###e#e#e#t#
+#eeeee#e#eee#e#
+#####e#e#e#e#e#
+#eeteeee#e#eee#
+#e#####?#e###e#
+#e#ceeee#reeer#
+#e###t###e###?#
+#eeeeeeeee#f#e#
+###t#####e#e#e#
+#ceeeeeter#eee#
+###############
+1 1
+120
+120
+4
