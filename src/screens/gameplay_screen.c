@@ -250,7 +250,7 @@ void DrawRoundsEndStatsPanel(int rounds, Rectangle rec, bool win) {
 	DrawTextEx(fontDefault, roundText, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + padding + destIcon.height + gap + (rec.height - 2*padding - destIcon.height - gap)/2 - textSize.y/2}, fontSize, spacing, textColor);
 }
 
-void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
+void DrawEndStats(Player* player, Level* level, Rectangle rec, bool win) {
 	Texture2D endStatsPanelTex;
 	if (win) {
 		endStatsPanelTex = statsPanelVictoryTex;
@@ -258,25 +258,25 @@ void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
 		endStatsPanelTex = statsPanelDefeatTex;
 	}
 	
-	float endPanelPaddingBlock = endPanel.height*((96.0f + 8.0f)/424.0f);
-	float endPanelPaddingInline = endPanel.width*((40.0f + 8.0f)/520.0f);
+	// float endPanelPaddingBlock = endPanel.height*((96.0f + 8.0f)/424.0f);
+	//  endPanelPaddingInline = endPanel.width*((40.0f + 8.0f)/520.0f);
 
-	Rectangle endStatsPanelRec = {endPanel.x + endPanelPaddingInline, endPanel.y + endPanelPaddingBlock, endPanel.width - 2*endPanelPaddingInline, (float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width - 2*endPanelPaddingInline)};
+	// Rectangle endStatsPanelRec = {endPanel.x + endPanelPaddingInline, endPanel.y + endPanelPaddingBlock, endPanel.width - 2*endPanelPaddingInline, (float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width - 2*endPanelPaddingInline)};
 	Rectangle source = { 0, 0, (float)endStatsPanelTex.width, (float)endStatsPanelTex.height };
-    Rectangle dest = endStatsPanelRec;
+    Rectangle dest = rec;
 
     DrawTexturePro(endStatsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
-	float gap = endStatsPanelRec.width*(18.0f / 424.0f);
-	float endStatsPanelPaddingBlock = endStatsPanelRec.height*(30.0f / 160.0f);
-	float endStatsPanelPaddingInline = endStatsPanelRec.width*(32.0f / 424.0f);
+	float gap = rec.width*(18.0f / 424.0f);
+	float endStatsPanelPaddingBlock = rec.height*(30.0f / 160.0f);
+	float endStatsPanelPaddingInline = rec.width*(32.0f / 424.0f);
 
-	float recsWidth = endStatsPanelRec.width*(108.0f / 424.0f);
-	float recsHeight = endStatsPanelRec.height*(100.0f / 160.0f);
+	float recsWidth = rec.width*(108.0f / 424.0f);
+	float recsHeight = rec.height*(100.0f / 160.0f);
 
-	float recsY = endStatsPanelRec.y + endStatsPanelPaddingBlock;
+	float recsY = rec.y + endStatsPanelPaddingBlock;
 
-	Rectangle rec1 = {endStatsPanelRec.x + endStatsPanelPaddingInline, recsY, recsWidth, recsHeight};
+	Rectangle rec1 = {rec.x + endStatsPanelPaddingInline, recsY, recsWidth, recsHeight};
 	Rectangle rec2 = {rec1.x + rec1.width + gap, recsY, recsWidth, recsHeight};
 	Rectangle rec3 = {rec2.x + rec2.width + gap, recsY, recsWidth, recsHeight};
 
@@ -284,6 +284,23 @@ void DrawEndStats(Player* player, Level* level, Rectangle endPanel, bool win) {
 	DrawCrystalsEndStatsPanel(player->crystals, level->minCrystals, rec2, win);
 	DrawRoundsEndStatsPanel(level->round, rec3, win);
 
+}
+
+void DrawTextReason(Rectangle rec, char* reason, bool win) {
+	float textPaddingBlock = rec.height * 0.2f;
+	float textPaddingInline = rec.width * 0.025f;
+	
+	float fontSizeBasedHeight = CalculateFontSizeByHeight(fontDefault, reason, rec.height - 2*textPaddingBlock);
+	float fontSizeBasedWidth = CalculateFontSizeByWidth(fontDefault, reason, rec.width - textPaddingInline);
+
+	float fontSize = min_float(fontSizeBasedHeight, fontSizeBasedWidth);
+	float spacing = fontSize/15.0f;
+
+	Vector2 textSize = MeasureTextEx(fontDefault, reason, fontSize, spacing);
+
+	Color textColor = win ? TEXT_COLOR_HOVER : TEXT_COLOR;
+
+	DrawTextEx(fontDefault, reason, (Vector2) {rec.x + rec.width/2 - textSize.x/2, rec.y + rec.height/2 - textSize.y/2}, fontSize, spacing, textColor);
 }
 
 void DrawEndPanel(Player* player, Level* level, bool win) {
@@ -302,26 +319,41 @@ void DrawEndPanel(Player* player, Level* level, bool win) {
     Rectangle dest   = panelRec;
     DrawTexturePro(tex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE);
 
-	
-	float paddingInline = panelRec.width*0.13f;
-	float widthUnit = (float)(panelRec.width - 2*paddingInline)/10.0f;
 
-	float buttonsY = panelRec.y + panelRec.height - (panelRec.height*0.25f);
+
+	float endPanelPaddingTop = panelRec.height*((96.0f + 8.0f)/424.0f);
+	float endPanelPaddingBottom = panelRec.height*((40.0f + 8.0f)/424.0f);
+	float endPanelPaddingInline = panelRec.width*((40.0f + 8.0f)/520.0f);
+
+	Rectangle usefulRec = {panelRec.x + endPanelPaddingInline, panelRec.y + endPanelPaddingTop, panelRec.width - 2*endPanelPaddingInline, panelRec.height - endPanelPaddingTop - endPanelPaddingBottom};
+
+	float gap = usefulRec.height * 0.025f;
+	Rectangle rec1 = {usefulRec.x, usefulRec.y, usefulRec.width, usefulRec.height * 0.15f};
+	Rectangle rec2 = {usefulRec.x, rec1.y + rec1.height + gap, usefulRec.width, (float)((float)statsPanelVictoryTex.height/(float)statsPanelVictoryTex.width) * usefulRec.width};
+	Rectangle rec3 = {usefulRec.x, rec2.y + rec2.height + gap, usefulRec.width, usefulRec.height - rec1.height - 2*gap - rec2.height};
+
+	DrawTextReason(rec1, level->endReason, win);
+	
+	DrawEndStats(player, level, rec2, win);
+	
+	float paddingInline = rec3.width*0.025f;
+	float widthUnit = (float)(rec3.width - 2*paddingInline)/10.0f;
+
 	float buttonsWidth = 3.0f * widthUnit;
 	float buttonsHeight = (float)((float)buttonLightTex.height/(float)buttonLightTex.width)*buttonsWidth;
+	float buttonsY = rec3.y + rec3.height/2 - buttonsHeight/2;
 
 	if(win){
-		updateButton(endGameplayScreenButtons[0], (Rectangle) {panelRec.x + paddingInline + 0.3f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
-		updateButton(endGameplayScreenButtons[1], (Rectangle) {panelRec.x + panelRec.width/2 - buttonsWidth/2, buttonsY, buttonsWidth, buttonsHeight});
-		updateButton(endGameplayScreenButtons[2], (Rectangle) {panelRec.x + panelRec.width - paddingInline - 0.3f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[0], (Rectangle) {rec3.x + paddingInline + 0.3f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[1], (Rectangle) {rec3.x + rec3.width/2 - buttonsWidth/2, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[2], (Rectangle) {rec3.x + rec3.width - paddingInline - 0.3f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
 	} else {
-		updateButton(endGameplayScreenButtons[0], (Rectangle) {panelRec.x + paddingInline + 1.5f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
-		updateButton(endGameplayScreenButtons[1], (Rectangle) {panelRec.x + panelRec.width - paddingInline - 1.5f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[0], (Rectangle) {rec3.x + paddingInline + 1.5f*widthUnit, buttonsY, buttonsWidth, buttonsHeight});
+		updateButton(endGameplayScreenButtons[1], (Rectangle) {rec3.x + rec3.width - paddingInline - 1.5f*widthUnit - buttonsWidth, buttonsY, buttonsWidth, buttonsHeight});
 		updateButton(endGameplayScreenButtons[2], (Rectangle) {0, 0, 0, 0});
 	}
 
-	DrawEndStats(player, level, panelRec, win);
-
+	
 	Texture2D* buttonsTex;
 	Texture2D* buttonsHoverTex;
 

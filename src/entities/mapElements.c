@@ -149,6 +149,7 @@ void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {
                 PlaySound(victorySound);
                 StopMusicStream(gameMusic);
             }
+            strcpy(level->endReason, "Voce chagou ao fim com cristais suficientes!");
             finishGame();
         } else {
             strcpy(level->currentMessage, TextFormat("Minimo de cristais: %d", level->minCrystals));

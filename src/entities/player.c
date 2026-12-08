@@ -110,6 +110,7 @@ void movePlayer(char axis, int step, Level* level, Player* player) {
     }
 
     if(player->energy <= 0) {
+        strcpy(level->endReason, "Sua energia chegou a 0");
         finishGame();
     }
     

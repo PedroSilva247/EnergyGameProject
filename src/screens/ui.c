@@ -196,12 +196,14 @@ float CalculateFontSizeByHeight(Font font, const char *text, float targetHeight)
 }
 
 float CalculateFontSizeByWidth(Font font, const char *text, float maxWidth) {
+    if (text == NULL || maxWidth <= 0.0f) return 0.0f;
+
     float baseSize = 100.0f;
-    float spacing = 1.0f;
+    float spacing = baseSize / 15.0f;
 
     Vector2 textSize = MeasureTextEx(font, text, baseSize, spacing);
 
-    if (textSize.x == 0) return maxWidth;
+    if (textSize.x <= 0.0f) return 0.0f;
 
     float finalFontSize = (maxWidth / textSize.x) * baseSize;
 
@@ -306,7 +308,7 @@ void createButtons() {
 	pauseGameplayScreenButtons[countPauseGameplayScreenButtons] = resumePauseGameplayButton;
 	countPauseGameplayScreenButtons++;
 
-    Button* giveUpPauseGameplayButton = createButton((Rectangle) {defaultCenterButtonX, defaultCenterButtonY, defaultButtonSize.x, defaultButtonSize.y}, finishGame, "DESISTIR");
+    Button* giveUpPauseGameplayButton = createButton((Rectangle) {defaultCenterButtonX, defaultCenterButtonY, defaultButtonSize.x, defaultButtonSize.y}, giveUp, "DESISTIR");
 	pauseGameplayScreenButtons[countPauseGameplayScreenButtons] = giveUpPauseGameplayButton;
 	countPauseGameplayScreenButtons++;
 
@@ -396,6 +398,11 @@ void verifyMouseButtons(Button* buttons[10], int countButtons) {
 void backToMenu() {
     freeLevel(currentLevel);
     goToMenu();
+}
+
+void giveUp() {
+    strcpy(currentLevel->endReason, "Voce desistiu");
+    finishGame();
 }
 
 void playNextLevel() {

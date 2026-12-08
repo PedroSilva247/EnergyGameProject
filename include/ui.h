@@ -108,6 +108,8 @@ void goToMenu();
 
 void backToMenu();
 
+void giveUp();
+
 void playNextLevel();
 
 void playSameLevel();

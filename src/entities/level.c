@@ -44,6 +44,7 @@ Level* createLevel(Map* map, int initialEnergy, int maxEnergy, int minCrystals, 
     level->finishLineSoundPlayed = false;
     level->victorySoundPlayed = false;
     strcpy(level->currentMessage, "");
+    strcpy(level->endReason, "");
 
 	return level;
 }
