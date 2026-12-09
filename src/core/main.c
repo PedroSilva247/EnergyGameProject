@@ -35,8 +35,6 @@ int main() {
 	
 	SetExitKey(KEY_NULL);
 	
-	currentScreen = SCREEN_START;
-	
 	char folder[30] = "forestTextures";
 
 	LoadSounds();
