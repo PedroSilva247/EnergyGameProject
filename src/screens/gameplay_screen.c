@@ -498,7 +498,7 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	}
 	
 	
-	DrawBackground(1);
+	DrawBackground((int) (level->numLevel % 3) + 1);
 	DrawBackgroundDarkFilter();
 
 	DrawGameplayPanel(panelRec.x, panelRec.y, panelRec.width);
