@@ -95,50 +95,49 @@ void readLevels() {
         fscanf(file, "%d %d\n", &widthMap, &heigthMap);
         if (widthMap < 8 || widthMap > 40 || heigthMap < 6 || heigthMap > 20){
             printf("level%d.txt fora dos limites\n", n);
-            break;
-        }
-        
-        char* grid = (char*) malloc(widthMap*heigthMap*sizeof(char));
+        } else {
+            char* grid = (char*) malloc(widthMap*heigthMap*sizeof(char));
 
-        for(int i = 0; i < heigthMap; i++) {
-            for(int j = 0; j < widthMap; j++) {
-                c = fgetc(file);
-                if(!isValidChar(c)) {
-                    levelError = true;
+            for(int i = 0; i < heigthMap; i++) {
+                for(int j = 0; j < widthMap; j++) {
+                    c = fgetc(file);
+                    if(!isValidChar(c)) {
+                        levelError = true;
+                        break;
+                    }
+                    if(c == 'c') {
+                        totalCrystals++;
+                    }
+                    if(c == 'f') {
+                        finishLines++;
+                    }
+                    grid[i*widthMap + j] = c;
+                }
+                if(levelError) {
                     break;
                 }
-                if(c == 'c') {
-                    totalCrystals++;
-                }
-                if(c == 'f') {
-                    finishLines++;
-                }
-                grid[i*widthMap + j] = c;
+                while ((cleaner = fgetc(file)) != '\n' && cleaner != EOF); // jump line
             }
+            fscanf(file, "%d %d\n", &initialPlayerX, &initialPlayerY);
+            fscanf(file, "%d\n", &initialEnergy);
+            fscanf(file, "%d\n", &maxEnergy);
+            fscanf(file, "%d", &minCrystals);
+
+            if(totalCrystals < minCrystals || initialEnergy <= 0 || maxEnergy <= 0 || finishLines != 1) {
+                levelError = true;
+            }
+
+
             if(levelError) {
-                break;
+                printf("Erro ao registrar level%d.txt\n", n);
+                free(grid);
+            } else {
+                map = createMap(widthMap, heigthMap, grid, initialPlayerX, initialPlayerY);
+                levels[countLevels] = createLevel(map, initialEnergy, maxEnergy, minCrystals, levelNumber);
+                countLevels++;
+                levelNumber++;
+                printf("level%d.txt registrado\n", n);
             }
-            while ((cleaner = fgetc(file)) != '\n' && cleaner != EOF); // jump line
-        }
-        fscanf(file, "%d %d\n", &initialPlayerX, &initialPlayerY);
-        fscanf(file, "%d\n", &initialEnergy);
-        fscanf(file, "%d\n", &maxEnergy);
-        fscanf(file, "%d", &minCrystals);
-
-        if(totalCrystals < minCrystals || initialEnergy <= 0 || maxEnergy <= 0 || finishLines != 1) {
-            levelError = true;
-        }
-
-
-        if(levelError) {
-            printf("Erro ao registrar level%d.txt\n", n);
-            free(grid);
-        } else {
-            map = createMap(widthMap, heigthMap, grid, initialPlayerX, initialPlayerY);
-            levels[countLevels] = createLevel(map, initialEnergy, maxEnergy, minCrystals, levelNumber);
-            countLevels++;
-            levelNumber++;
-            printf("level%d.txt registrado\n", n);
         }
         n++;
         fclose(file);  
