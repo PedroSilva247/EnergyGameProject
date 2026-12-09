@@ -29,6 +29,8 @@ int main() {
 	srand((unsigned int)time(NULL));
 
     InitWindow(windowWidth, windowHeight, "EnergyGame");
+
+	SetWindowMinSize(400, 300);
 	InitAudioDevice();
 	
 	SetExitKey(KEY_NULL);

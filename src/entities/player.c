@@ -68,7 +68,7 @@ void DrawPlayer(Player* player) {
 
 
 int isWalkable(Map* map, int x, int y) {
-    if(x < 0 || x > map->width || y < 0 || y > map->height) {
+    if(x < 0 || x >= map->width || y < 0 || y >= map->height) {
         return 0;
     }
     if(map->grid[y*map->width + x] == '#') {
