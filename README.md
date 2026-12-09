@@ -40,7 +40,7 @@ gcc -std=c11 -Wall -Wextra -o jogo */**/*.c -lraylib -lGL -lm -lpthread -ldl -lr
 - A para a esquerda
 - D para a direita
 - S para baixo
-- ESC para abrir o menu de pause
+- ESC para abrir e fechar o menu de pause
 - R para jogar novamente
 - G para desistir
 
