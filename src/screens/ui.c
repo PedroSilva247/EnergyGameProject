@@ -44,9 +44,6 @@ Texture2D buttonDarkTex;
 Texture2D buttonDarkHoverTex;
 Texture2D statsPanel;
 
-float defaultCenterButtonX;
-float defaultCenterButtonY;
-Vector2 defaultButtonSize;
 float defaultButtonGap = 20;
 
 float buttonEndGameplayScreenY;
@@ -284,35 +281,35 @@ Button* createButton(Rectangle rec, void (*func) (void), char* str) {
 
 void createButtons() {
     // START
-    Button* startButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, goToMenu, "JOGAR");
+    Button* startButton = createButton((Rectangle) {0, 0, 0, 0}, goToMenu, "JOGAR");
 	startScreenButtons[countStartScreenButtons] = startButton;
 	countStartScreenButtons++;
 
     // GAMEPLAY END
 
-    Button* playAgainEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2 - defaultButtonGap - buttonLightTex.width, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, playSameLevel, "DE NOVO");
+    Button* playAgainEndGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, playSameLevel, "DE NOVO");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = playAgainEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
-    Button* backToMenuEndGameplayButton = createButton((Rectangle) {windowWidth/2 - buttonLightTex.width/2, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, backToMenu, "MENU");
+    Button* backToMenuEndGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, backToMenu, "MENU");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = backToMenuEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
-    Button* playNextLevelEndGameplayButton = createButton((Rectangle) {windowWidth/2 + buttonLightTex.width/2 + defaultButtonGap, windowHeight - windowHeight/3, buttonLightTex.width, buttonLightTex.height}, playNextLevel, "PROXIMA");
+    Button* playNextLevelEndGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, playNextLevel, "PROXIMA");
 	endGameplayScreenButtons[countEndGameplayScreenButtons] = playNextLevelEndGameplayButton;
 	countEndGameplayScreenButtons++;
 
     // GAMEPLAY PAUSE
 
-    Button* resumePauseGameplayButton = createButton((Rectangle) {defaultCenterButtonX, defaultCenterButtonY - defaultButtonGap - defaultButtonSize.y, defaultButtonSize.x, defaultButtonSize.y}, backToGameplay, "CONTINUAR");
+    Button* resumePauseGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, backToGameplay, "CONTINUAR");
 	pauseGameplayScreenButtons[countPauseGameplayScreenButtons] = resumePauseGameplayButton;
 	countPauseGameplayScreenButtons++;
 
-    Button* giveUpPauseGameplayButton = createButton((Rectangle) {defaultCenterButtonX, defaultCenterButtonY, defaultButtonSize.x, defaultButtonSize.y}, giveUp, "DESISTIR");
+    Button* giveUpPauseGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, giveUp, "DESISTIR");
 	pauseGameplayScreenButtons[countPauseGameplayScreenButtons] = giveUpPauseGameplayButton;
 	countPauseGameplayScreenButtons++;
 
-    Button* menuLevelPauseGameplayButton = createButton((Rectangle) {defaultCenterButtonX, defaultCenterButtonY + defaultButtonGap + defaultButtonSize.y, defaultButtonSize.x, defaultButtonSize.y}, backToMenu, "MENU");
+    Button* menuLevelPauseGameplayButton = createButton((Rectangle) {0, 0, 0, 0}, backToMenu, "MENU");
 	pauseGameplayScreenButtons[countPauseGameplayScreenButtons] = menuLevelPauseGameplayButton;
 	countPauseGameplayScreenButtons++;
 }
@@ -330,7 +327,10 @@ void DrawButtonFrame(Rectangle* rec, Texture2D* buttonTexture, Texture2D* button
 }
 
 void DrawButtonText(Button* button) {
-    float fontSize = CalculateFontSizeByHeight(fontDefault, button->str, button->rec->height * 0.45f);
+    float fontSizeBasedHeight = CalculateFontSizeByHeight(fontDefault, button->str, button->rec->height * 0.45f);
+    float fontSizeBasedWidth = CalculateFontSizeByWidth(fontDefault, button->str, button->rec->width * 0.9f);
+    float fontSize = min_float(fontSizeBasedHeight, fontSizeBasedWidth);
+    
     Vector2 textSize = MeasureTextEx(fontDefault, button->str, fontSize, 2);
 
     Vector2 textPositionPixel;

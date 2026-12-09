@@ -43,9 +43,6 @@ typedef struct struct_button {
     bool hover;
 } Button;
 
-extern Vector2 defaultButtonSize;
-extern float defaultCenterButtonX;
-extern float defaultCenterButtonY;
 extern float defaultButtonGap;
 
 extern float buttonEndGameplayScreenY;

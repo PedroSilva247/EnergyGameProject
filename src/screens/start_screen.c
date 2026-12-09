@@ -18,7 +18,16 @@
 void DrawStartScreen() {
     DrawBackground(0);
     DrawLogo();
-    updateButton(startScreenButtons[0], (Rectangle) {defaultCenterButtonX, windowHeight - windowHeight/3, defaultButtonSize.x, defaultButtonSize.y});
+    Rectangle buttonBasedWidthRec = {windowWidth/2 - (windowWidth * 0.2f)/2, (windowHeight * 0.8) - (((float) buttonLightTex.height / (float) buttonLightTex.width) * (windowWidth * 0.2f)) / 2, windowWidth * 0.2f, ((float) buttonLightTex.height / (float) buttonLightTex.width) * (windowWidth * 0.2f)};
+    Rectangle buttonBasedHeightRec = {windowWidth/2 - (((float) buttonLightTex.width / (float) buttonLightTex.height) * (windowHeight*0.075f))/2, (windowHeight * 0.8) - windowHeight*0.075f, ((float) buttonLightTex.width / (float) buttonLightTex.height) * (windowHeight*0.075f), windowHeight*0.075f};
+
+    Rectangle buttonRec;
+    if(buttonBasedHeightRec.width < buttonBasedWidthRec.width) {
+        buttonRec = buttonBasedHeightRec;
+    } else {
+        buttonRec = buttonBasedWidthRec;
+    }
+    updateButton(startScreenButtons[0], buttonRec);
     DrawButton(startScreenButtons[0], &buttonLightTex, &buttonLightHoverTex);
     verifyMouseButtons(startScreenButtons, countStartScreenButtons);
 }

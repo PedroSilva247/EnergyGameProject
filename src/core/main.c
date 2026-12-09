@@ -129,9 +129,6 @@ int main() {
 		windowWidth = GetScreenWidth();
 		windowHeight = GetScreenHeight();
 
-		defaultButtonSize = (Vector2) {clamp(268/1.5, 268, 268*1.5), clamp(72/1.5, 72, 72*1.5)};
-		defaultCenterButtonX = windowWidth/2 - defaultButtonSize.x/2;
-		defaultCenterButtonY = windowHeight/2 - defaultButtonSize.y/2;
 
 		buttonEndGameplayScreenY = windowHeight - windowHeight/3;
 		
