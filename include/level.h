@@ -3,7 +3,6 @@
 
 #include <stdbool.h>
 #include "map.h"
-// #include "gameplay_screen.h"
 
 typedef struct GameplayScreenToDraw GameplayScreenToDraw;
 

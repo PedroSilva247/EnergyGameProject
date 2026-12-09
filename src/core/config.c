@@ -18,10 +18,6 @@ float tile = 50.0f;
 int trapDamage = 3;
 int recoverEnergy = 5;
 int recoverHealsMoreThanMax = 1;
-int restartRequested = 0;
 Screen currentScreen = SCREEN_MENU;
 GameplayScreenToDraw* gameplayScreenToDraw;
 Font fontDefault;
-
-float unitX = 0;
-float unitY = 0;

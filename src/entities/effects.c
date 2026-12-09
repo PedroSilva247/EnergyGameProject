@@ -85,9 +85,9 @@ void DrawBlindness(int mapWidth, int mapHeight, int playerX, int playerY, Vector
     }
 
 
-    Rectangle source = { sourceX, sourceY, (float)sourceWidth, (float)sourceHeigth }; //altura do png e largura
-    Rectangle dest   = { destX, destY, destWidth, destHeigth }; //preencher o tile
-    DrawTexturePro(blindnessFadeTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { sourceX, sourceY, (float)sourceWidth, (float)sourceHeigth }; 
+    Rectangle dest   = { destX, destY, destWidth, destHeigth }; 
+    DrawTexturePro(blindnessFadeTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 
 }
 

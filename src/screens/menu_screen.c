@@ -22,9 +22,9 @@ void DrawLevelButtonFrame(Rectangle* rec, bool hover) {
     } else {
         frameTex = levelButtonFrameTex;
     }
-    Rectangle source = { 0, 0, (float)frameTex.width, (float)frameTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)rec->x, (float)rec->y, (float)rec->width, (float)rec->height }; //preencher o tile
-    DrawTexturePro(frameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)frameTex.width, (float)frameTex.height }; 
+    Rectangle dest   = { (float)rec->x, (float)rec->y, (float)rec->width, (float)rec->height }; 
+    DrawTexturePro(frameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawLevelSquare(LevelSquare* levelSquare) {

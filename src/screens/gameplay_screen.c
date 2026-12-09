@@ -13,9 +13,6 @@
 #define N 6
 
 #define MAX_LEVEL_ENERGY 10
-static int confirmingrestart = 0;
-
-
 
 ScreenGameplay currentScreenGameplay = SCREEN_GAMEPLAY_GAMEPLAY;
 
@@ -143,32 +140,14 @@ void DrawHeader(Player* player, Level* level, Rectangle headerRec) {
 
 
 
-void DrawRestart(void) {
-	DrawText("Reiniciar [R]", 10, GetScreenHeight() - 30, 20, BLACK);
+void DrawLegend(void) {
+	char text[30] = "Reiniciar (R)\t\tDesistir (G)";
+	float fontSize = CalculateFontSizeByWidth(fontDefault, text, windowWidth*0.2f);
+	float spacing = fontSize / 15.0f;
+	Vector2 textSize = MeasureTextEx(fontDefault, text, fontSize, spacing);
+ 
+	DrawTextEx(fontDefault, text, (Vector2) {(float)windowWidth * 0.01f, (float)windowHeight - (float)windowHeight*0.01f - textSize.y}, fontSize, spacing, TEXT_COLOR);
 }
-
-void verifyKeyboardScreen(void) {
-	if (IsKeyPressed(KEY_R)) {
-		confirmingrestart = 1;
-	}
-}
-
-// void DrawRestartScreen(void) {
-// 	int cx = GetScreenWidth() / 2;
-// 	int cy = GetScreenHeight() / 2;
-
-// 	DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), Fade(GRAY, 0.6f));                   // fundo translucido
-// 	DrawRectangleRec((Rectangle){cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, RAYWHITE);
-// 	DrawRectangleLinesEx((Rectangle) {cx - 4*tile, cy - 2*tile, 8*tile, 4*tile}, 5.0F, BLACK);
-// 	DrawRectangleRec((Rectangle){cx - 7*tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
-// 	DrawRectangleLinesEx((Rectangle) {cx - 7*tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
-// 	DrawRectangleRec((Rectangle){cx + tile/2, cy + tile/2, 3*tile, tile}, LIGHTGRAY);
-// 	DrawRectangleLinesEx((Rectangle) {cx + tile/2, cy + tile/2, 3*tile, tile}, 5.0F, BLACK);
-
-// 	DrawText("Reiniciar a fase?", cx - MeasureText("Reiniciar a fase?", 30) / 2, (int)(cy - 3*tile/2), 30, BLACK);
-// 	DrawText("Sim [S]", (int)(cx - 2*tile - MeasureText("Sim [S]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
-// 	DrawText("Nao [N]", (int)(cx + 2*tile - MeasureText("Nao [N]", 20) / 2), (int)(cy + tile/2 + (tile - 20)/2), 20, BLACK);
-// }
 
 void DrawPlayerEffects(Player* player, Level* level, bool* isPlayerInvisible) {
 	if(hasPlayerEffect(player, "blindness")) {
@@ -257,11 +236,7 @@ void DrawEndStats(Player* player, Level* level, Rectangle rec, bool win) {
 	} else {
 		endStatsPanelTex = statsPanelDefeatTex;
 	}
-	
-	// float endPanelPaddingBlock = endPanel.height*((96.0f + 8.0f)/424.0f);
-	//  endPanelPaddingInline = endPanel.width*((40.0f + 8.0f)/520.0f);
 
-	// Rectangle endStatsPanelRec = {endPanel.x + endPanelPaddingInline, endPanel.y + endPanelPaddingBlock, endPanel.width - 2*endPanelPaddingInline, (float)((float)endStatsPanelTex.height/(float)endStatsPanelTex.width) * (endPanel.width - 2*endPanelPaddingInline)};
 	Rectangle source = { 0, 0, (float)endStatsPanelTex.width, (float)endStatsPanelTex.height };
     Rectangle dest = rec;
 
@@ -483,10 +458,10 @@ void DrawGameplayScreen(Level* level, Player* player) {
 		panelRec = panelRecBasedWidth;
 	}
 
-	float panelInlinePadding = panelRec.width/((float)gameplayPanelTex.width/34.0f);  // o numero é o padding em pixels na imagem em tamanho bruto
-	float panelBlockPadding = panelRec.height/((float)gameplayPanelTex.height/50.0f);	// o numero é o padding em pixels na imagem em tamanho bruto
+	float panelInlinePadding = panelRec.width/((float)gameplayPanelTex.width/34.0f);  // the number represents the inline padding in pixels on the raw-sized image
+	float panelBlockPadding = panelRec.height/((float)gameplayPanelTex.height/50.0f);	// the number represents the block padding in pixels on the raw-sized image
 
-	int headerMapDistance = panelBlockPadding/2; // espaco entre o header e o mapa
+	int headerMapDistance = panelBlockPadding/2; // space between the header and the map
 	
 	Rectangle headerRec = {panelRec.x + panelInlinePadding, panelRec.y + panelBlockPadding, panelRec.width - 2*panelInlinePadding, (panelRec.width - 2*panelInlinePadding) * (float) ((float) statsPanelTex.height / (float) statsPanelTex.width)};
 
@@ -496,12 +471,6 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	
 
 	bool isPlayerInvisible = false;
-
-	
-
-	if (!confirmingrestart){
-		
-	}
 	
 	
 	DrawBackground((int) (level->numLevel % 3) + 1);
@@ -520,7 +489,7 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	updatePlayer(player);
 
 	
-	DrawRestart();
+	DrawLegend();
 
 	DrawPlayerEffects(player, level, &isPlayerInvisible);
 
@@ -538,23 +507,9 @@ void DrawGameplayScreen(Level* level, Player* player) {
 			verifyMouseButtons(pauseGameplayScreenButtons, countPauseGameplayScreenButtons);
 			verifyKeyboardPause();
 			break;
-		case SCREEN_GAMEPLAY_CONFIRM_RESTART:
-			verifyKeyboardScreen();
-			break;
 		case SCREEN_GAMEPLAY_GAMEPLAY:
 			verifyKeyboardGameplay(player, level);
 			break;	
 	}
-
-	// if (confirmingrestart){
-	// 	DrawRestartScreen();
-	// 	if (IsKeyPressed(KEY_S)){
-	// 		restartRequested = 1;
-	// 		confirmingrestart = 0;
-	// 	}
-	// 	if (IsKeyPressed(KEY_N)){
-	// 		confirmingrestart = 0;
-	// 	}
-	// }
 }
 

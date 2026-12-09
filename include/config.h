@@ -24,8 +24,6 @@ extern Level** levels;
 
 extern bool quit;
 
-extern float unitY;
-extern float unitX;
 extern int trapDamage;
 extern int recoverEnergy;
 extern int recoverHealsMoreThanMax;
@@ -37,5 +35,4 @@ extern GameplayScreenToDraw* gameplayScreenToDraw;
 extern int startMapX;
 extern int startMapY;
 extern float tile;
-extern int restartRequested;
 #endif

@@ -75,11 +75,6 @@ Player* createPlayer(int x, int y, int energy, float radius, ControlKeys* contro
     player->crystals = 0;
     player->radius = radius;
     player->controlKeys = controlKeys;
-    /*player->sprites[DIR_DOWN]= LoadTexture("resources/player/player_down.png");
-    player->sprites[DIR_UP]= LoadTexture("resources/player/player_up.png");
-    player->sprites[DIR_RIGHT]= LoadTexture("resources/player/player_right.png");
-    player->sprites[DIR_LEFT]= LoadTexture("resources/player/player_left.png");
-    */
     player->direction = 'd';
 
     positionPixel->x = startMapX + (x * tile) + (tile / 2);

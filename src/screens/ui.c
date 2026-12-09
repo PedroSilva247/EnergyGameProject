@@ -226,9 +226,9 @@ void DrawBackground(int n) {
             backgroundTex = backgroundStartTex;
             break;
     }
-    Rectangle source = { 0, 0, (float)backgroundTex.width, (float)backgroundTex.height }; //altura do png e largura
+    Rectangle source = { 0, 0, (float)backgroundTex.width, (float)backgroundTex.height }; 
     Rectangle dest   = { 0.0f, 0.0f, (float)windowWidth, (float)windowHeight };
-    DrawTexturePro(backgroundTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    DrawTexturePro(backgroundTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawBackgroundDarkFilter() {
@@ -236,15 +236,15 @@ void DrawBackgroundDarkFilter() {
 }
 
 void DrawLevelsPanel(int x, int y, int width) {
-    Rectangle source = { 0, 0, (float)levelsPanelTex.width, (float)levelsPanelTex.height }; //altura do png e largura
+    Rectangle source = { 0, 0, (float)levelsPanelTex.width, (float)levelsPanelTex.height }; 
     Rectangle dest   = { (float) x, (float) y, (float) width, (float)((float)levelsPanelTex.height/(float)levelsPanelTex.width) * width };
-    DrawTexturePro(levelsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    DrawTexturePro(levelsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawGameplayPanel(int x, int y, int width) {
-    Rectangle source = { 0, 0, (float)gameplayPanelTex.width, (float)gameplayPanelTex.height }; //altura do png e largura
+    Rectangle source = { 0, 0, (float)gameplayPanelTex.width, (float)gameplayPanelTex.height }; 
     Rectangle dest   = { (float) x, (float) y, (float) width, (float)((float)gameplayPanelTex.height/(float)gameplayPanelTex.width) * width };
-    DrawTexturePro(gameplayPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    DrawTexturePro(gameplayPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawLogo() {
@@ -257,9 +257,9 @@ void DrawLogo() {
 		logoRec = logoRecBasedHeight;
 	}
 
-    Rectangle source = { 0, 0, (float)logoTex.width, (float)logoTex.height }; //altura do png e largura
+    Rectangle source = { 0, 0, (float)logoTex.width, (float)logoTex.height }; 
     Rectangle dest   = logoRec;
-    DrawTexturePro(logoTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    DrawTexturePro(logoTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 Button* createButton(Rectangle rec, void (*func) (void), char* str) {
@@ -321,9 +321,9 @@ void DrawButtonFrame(Rectangle* rec, Texture2D* buttonTexture, Texture2D* button
     } else {
         frameTex = *buttonTexture;
     }
-    Rectangle source = { 0, 0, (float)frameTex.width, (float)frameTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)rec->x, (float)rec->y, (float)rec->width, (float)rec->height }; //preencher o tile
-    DrawTexturePro(frameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)frameTex.width, (float)frameTex.height }; 
+    Rectangle dest   = { (float)rec->x, (float)rec->y, (float)rec->width, (float)rec->height }; 
+    DrawTexturePro(frameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawButtonText(Button* button) {
@@ -353,8 +353,6 @@ void updateButton(Button* button, Rectangle rec) {
 }
 
 void DrawButton(Button* button, Texture2D* buttonTexture, Texture2D* buttonHoverTexture) {
-    //button->rec->x = windowWidth/2 - buttonLightTex.width/2;
-    //button->rec->y = windowHeight - windowHeight/3;
     if(button->rec->width > 0 && button->rec->height > 0) {
         DrawButtonFrame(button->rec, buttonTexture, buttonHoverTexture, button->hover);
         DrawButtonText(button);

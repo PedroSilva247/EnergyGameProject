@@ -23,19 +23,15 @@ typedef struct {
     int keyUp, keyDown, keyLeft, keyRight;
 } ControlKeys;
 
-
-typedef enum {DIR_UP, DIR_DOWN, DIR_RIGHT, DIR_LEFT};
 typedef struct Player {
 	int x;
 	int y;
     int energy;
-    int crystals;                //Cristais do Player
+    int crystals;
     float radius;
     ControlKeys* controlKeys;
     Vector2* positionPixel;
-    //Texture2D sprites[4];
     char direction;
-    //int direction; 
     char badEffects[MAX_EFFECTS][20]; 
     int nBadEffects;
     char goodEffects[MAX_EFFECTS][20];

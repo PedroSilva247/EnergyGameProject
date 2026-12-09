@@ -66,9 +66,9 @@ void UnloadMapTextures(void) {
 
 void DrawCrystal(float x, float y) {
 
-    Rectangle source = { 0, 0, (float)crystalTex.width, (float)crystalTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; //preencher o tile
-    DrawTexturePro(crystalTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)crystalTex.width, (float)crystalTex.height }; 
+    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; 
+    DrawTexturePro(crystalTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawRecover(float x, float y) {
@@ -94,27 +94,27 @@ void DrawFinishLine(float x, float y, bool isFinishLineOpened) {
 }
 
 void DrawFloor(float x, float y) {
-    Rectangle source = { 0, 0, (float)floorTex.width, (float)floorTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; //preencher o tile
-    DrawTexturePro(floorTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)floorTex.width, (float)floorTex.height }; 
+    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; 
+    DrawTexturePro(floorTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawWall(float x, float y) {
-    Rectangle source = { 0, 0, (float)wallTex.width, (float)wallTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; //preencher o tile
-    DrawTexturePro(wallTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)wallTex.width, (float)wallTex.height }; 
+    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; 
+    DrawTexturePro(wallTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawTrap(float x, float y) {
-    Rectangle source = { 0, 0, (float)trapTex.width, (float)trapTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; //preencher o tile
-    DrawTexturePro(trapTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)trapTex.width, (float)trapTex.height }; 
+    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; 
+    DrawTexturePro(trapTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void DrawRandomEvent(float x, float y) {
-    Rectangle source = { 0, 0, (float)randomEventTex.width, (float)randomEventTex.height }; //altura do png e largura
-    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; //preencher o tile
-    DrawTexturePro(randomEventTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    Rectangle source = { 0, 0, (float)randomEventTex.width, (float)randomEventTex.height }; 
+    Rectangle dest   = { (float)x, (float)y, (float)tile, (float)tile }; 
+    DrawTexturePro(randomEventTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {

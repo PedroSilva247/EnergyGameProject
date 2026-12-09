@@ -29,9 +29,9 @@ Map* createMap(int width, int height, char* grid, int initialPlayerX, int initia
 
 
 void DrawMapFrame(int width, int x, int y) {
-	Rectangle source = { 0, 0, (float)mapFrameTex.width, (float)mapFrameTex.height }; //altura do png e largura
+	Rectangle source = { 0, 0, (float)mapFrameTex.width, (float)mapFrameTex.height }; 
     Rectangle dest   = { (float) x, (float) y, (float) width, (float) width };
-    DrawTexturePro(mapFrameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+    DrawTexturePro(mapFrameTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); 
 }
 
 

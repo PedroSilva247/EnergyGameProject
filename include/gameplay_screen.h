@@ -19,7 +19,6 @@ typedef struct GameplayScreenToDraw {
 } GameplayScreenToDraw;
 
 void DrawGameplayScreen(Level* level, Player* player);
-void DrawRestartHint(void);
 void DrawPlayerEffects(Player* player, Level* level, bool* isPlayerInvisible);
 void backToGameplay();
 void finishGame();
