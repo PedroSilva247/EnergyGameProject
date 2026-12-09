@@ -8,6 +8,15 @@
 
 #define MAX_EFFECTS 5
 
+extern Texture2D playerDownTex;
+extern Texture2D playerUpTex;
+extern Texture2D playerLeftTex;
+extern Texture2D playerRightTex;
+extern Texture2D playerArmorDownTex;
+extern Texture2D playerArmorUpTex;
+extern Texture2D playerArmorLeftTex;
+extern Texture2D playerArmorRightTex;
+
 typedef struct Level Level;
 
 typedef struct {
@@ -24,14 +33,20 @@ typedef struct Player {
     float radius;
     ControlKeys* controlKeys;
     Vector2* positionPixel;
-    Texture2D sprites[4];
-    int direction; 
-    char effects[MAX_EFFECTS][20];
-    int nEffects;
+    //Texture2D sprites[4];
+    char direction;
+    //int direction; 
+    char badEffects[MAX_EFFECTS][20]; 
+    int nBadEffects;
+    char goodEffects[MAX_EFFECTS][20];
+    int nGoodEffects;
 } Player;
 
 
 
+void LoadPlayerTextures(void);
+
+void UnloadPlayerTextures(void);
 
 void DrawPlayer(Player* player);
 
@@ -48,6 +63,8 @@ char verifyPlayerTile(Player* player, Map* map);
 void getCrystal(Player* player, Map* map);
 
 void hitTrap(Player* player, Level* level);
+
+void clearGoodEffects(Player* player);
 
 void getRecover(Player* player, Level* level);
 
