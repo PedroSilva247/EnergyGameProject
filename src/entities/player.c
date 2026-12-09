@@ -25,28 +25,28 @@ Texture2D playerArmorRightTex;
 
 
 void LoadPlayerTextures(void){
-    playerDownTex = LoadTexture("resources/player_pokemon/player_down.png");
+    playerDownTex = LoadTexture("resources/player/player_down.png");
     SetTextureFilter(playerDownTex, TEXTURE_FILTER_POINT);
 
-    playerUpTex = LoadTexture("resources/player_pokemon/player_up.png");
+    playerUpTex = LoadTexture("resources/player/player_up.png");
     SetTextureFilter(playerUpTex, TEXTURE_FILTER_POINT);
 
-    playerLeftTex = LoadTexture("resources/player_pokemon/player_left.png");
+    playerLeftTex = LoadTexture("resources/player/player_left.png");
     SetTextureFilter(playerLeftTex, TEXTURE_FILTER_POINT);
 
-    playerRightTex = LoadTexture("resources/player_pokemon/player_right.png");
+    playerRightTex = LoadTexture("resources/player/player_right.png");
     SetTextureFilter(playerRightTex, TEXTURE_FILTER_POINT);
 
-    playerArmorDownTex = LoadTexture("resources/player_pokemon/player_armor_down.png");
+    playerArmorDownTex = LoadTexture("resources/player/player_armor_down.png");
     SetTextureFilter(playerArmorDownTex, TEXTURE_FILTER_POINT);
 
-    playerArmorUpTex = LoadTexture("resources/player_pokemon/player_armor_up.png");
+    playerArmorUpTex = LoadTexture("resources/player/player_armor_up.png");
     SetTextureFilter(playerArmorUpTex, TEXTURE_FILTER_POINT);
 
-    playerArmorLeftTex = LoadTexture("resources/player_pokemon/player_armor_left.png");
+    playerArmorLeftTex = LoadTexture("resources/player/player_armor_left.png");
     SetTextureFilter(playerArmorLeftTex, TEXTURE_FILTER_POINT);
 
-    playerArmorRightTex = LoadTexture("resources/player_pokemon/player_armor_right.png");
+    playerArmorRightTex = LoadTexture("resources/player/player_armor_right.png");
     SetTextureFilter(playerArmorRightTex, TEXTURE_FILTER_POINT);
 
 
@@ -75,10 +75,10 @@ Player* createPlayer(int x, int y, int energy, float radius, ControlKeys* contro
     player->crystals = 0;
     player->radius = radius;
     player->controlKeys = controlKeys;
-    /*player->sprites[DIR_DOWN]= LoadTexture("resources/player_pokemon/player_down.png");
-    player->sprites[DIR_UP]= LoadTexture("resources/player_pokemon/player_up.png");
-    player->sprites[DIR_RIGHT]= LoadTexture("resources/player_pokemon/player_right.png");
-    player->sprites[DIR_LEFT]= LoadTexture("resources/player_pokemon/player_left.png");
+    /*player->sprites[DIR_DOWN]= LoadTexture("resources/player/player_down.png");
+    player->sprites[DIR_UP]= LoadTexture("resources/player/player_up.png");
+    player->sprites[DIR_RIGHT]= LoadTexture("resources/player/player_right.png");
+    player->sprites[DIR_LEFT]= LoadTexture("resources/player/player_left.png");
     */
     player->direction = 'd';
 

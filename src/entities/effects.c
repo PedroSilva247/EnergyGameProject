@@ -92,7 +92,7 @@ void DrawBlindness(int mapWidth, int mapHeight, int playerX, int playerY, Vector
 }
 
 void LoadEffectsTextures() {
-    blindnessFadeTex = LoadTexture("resources/blindness_fade.png");
+    blindnessFadeTex = LoadTexture("resources/effects/blindness_fade.png");
     SetTextureFilter(blindnessFadeTex, TEXTURE_FILTER_POINT);
 }
 
