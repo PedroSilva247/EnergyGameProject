@@ -476,27 +476,29 @@ void DrawGameplayScreen(Level* level, Player* player) {
 	DrawBackground((int) (level->numLevel % 3) + 1);
 	DrawBackgroundDarkFilter();
 
+	
 	DrawGameplayPanel(panelRec.x, panelRec.y, panelRec.width);
-
+	
 	DrawHeader(player, level, headerRec);
-
+	
 	updateMapElements(level, player, &isFinishLineOpened);
-
+	
 	DrawMap(level->map, isFinishLineOpened, mapSize, mapY);
-
+	
 	DrawMessage(level->currentMessage, panelRec, panelBlockPadding);
-
+	
 	updatePlayer(player);
-
+	
 	
 	DrawLegend();
-
+	
 	DrawPlayerEffects(player, level, &isPlayerInvisible);
-
+	
 	if(!isPlayerInvisible) {
 		DrawPlayer(player);
 	}
-
+	
+	
 	switch (currentScreenGameplay) {
 		case SCREEN_GAMEPLAY_END:
 			DrawEndScreen(player, level);
@@ -511,5 +513,6 @@ void DrawGameplayScreen(Level* level, Player* player) {
 			verifyKeyboardGameplay(player, level);
 			break;	
 	}
+	
 }
 

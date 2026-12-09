@@ -142,6 +142,12 @@ void updateMapElements(Level* level, Player* player, bool* isFinishLineOpened) {
         PlaySound(randomEventSound);
 		getRandomEvent(player, level->map);
 	}
+
+    if(player->energy <= 0) {
+        strcpy(level->endReason, "Sua energia chegou a 0");
+        finishGame();
+    }
+
     if(verifyPlayerTile(player, level->map) == 'f') {
         if(*isFinishLineOpened) {
             if (!level->victorySoundPlayed) {
