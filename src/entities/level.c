@@ -95,6 +95,8 @@ void readLevels() {
         fscanf(file, "%d %d\n", &widthMap, &heigthMap);
         if (widthMap < 8 || widthMap > 40 || heigthMap < 6 || heigthMap > 20){
             printf("level%d.txt fora dos limites\n", n);
+        } else if(widthMap != heigthMap) {
+            printf("level%d.txt nao e quadrado\n", n);
         } else {
             char* grid = (char*) malloc(widthMap*heigthMap*sizeof(char));
 
