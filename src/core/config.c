@@ -11,7 +11,6 @@ int windowHeight = 960;
 int countLevels = 0;
 Level** levels;
 
-int buttonTextSize = 36;
 
 int startMapX = 100;
 int startMapY = 100;

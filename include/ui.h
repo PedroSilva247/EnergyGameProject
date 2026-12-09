@@ -12,7 +12,7 @@ extern Texture2D backgroundDarkTreesTex;
 extern Texture2D logoTex;
 extern Texture2D buttonLightTex;
 extern Texture2D buttonLightHoverTex;
-extern Texture2D simplePanel;
+extern Texture2D levelsPanelTex;
 extern Texture2D victoryPanelTex;
 extern Texture2D defeatPanelTex;
 extern Texture2D gameplayPanelTex;
@@ -87,7 +87,8 @@ void DrawBackgroundDarkFilter();
 
 
 
-void DrawSimplePanel(int x, int y, int width);
+void DrawLevelsPanel(int x, int y, int width);
+
 void DrawGameplayPanel(int x, int y, int width);
 
 void DrawLogo();

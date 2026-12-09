@@ -15,7 +15,6 @@
 
 
 
-extern int buttonTextSize;
 
 extern int windowWidth;
 extern int windowHeight;

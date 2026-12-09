@@ -31,18 +31,22 @@ void DrawLevelSquare(LevelSquare* levelSquare) {
     char strNumLevel[3];
     sprintf(strNumLevel, "%d", levelSquare->level->numLevel);
 
-    Vector2 textSize = MeasureTextEx(fontDefault, strNumLevel, buttonTextSize, 2);
+    float fontSize = CalculateFontSizeByHeight(fontDefault, strNumLevel, levelSquare->rec->height * 0.25f);
+    float spacing = fontSize / 15.0f;
+
+    Vector2 textSize = MeasureTextEx(fontDefault, strNumLevel, fontSize, spacing);
 
     Vector2 textPositionPixel;
     textPositionPixel.x = levelSquare->rec->x + (levelSquare->rec->width / 2.0f) - (textSize.x / 2.0f);
     textPositionPixel.y = levelSquare->rec->y + (levelSquare->rec->height / 2.0f) - (textSize.y / 2.0f);
 
+
     if(levelHover == levelSquare->level->numLevel) {
         DrawLevelButtonFrame(levelSquare->rec, true);
-        DrawLevelNumber(strNumLevel, (int) textPositionPixel.x, (int) textPositionPixel.y, true);
+        DrawLevelNumber(strNumLevel, (int) textPositionPixel.x, (int) textPositionPixel.y, fontSize, true);
     } else {
         DrawLevelButtonFrame(levelSquare->rec, false);
-        DrawLevelNumber(strNumLevel, (int) textPositionPixel.x, (int) textPositionPixel.y, false);
+        DrawLevelNumber(strNumLevel, (int) textPositionPixel.x, (int) textPositionPixel.y, fontSize, false);
     }
     
 
@@ -51,20 +55,20 @@ void DrawLevelSquare(LevelSquare* levelSquare) {
 void DrawLevelSquareList(LevelSquare** levelSquares, int countLevels, Rectangle rec, int columns) {
     float paddingBlock = rec.height * 0.05f;
     float paddingInline = rec.width * 0.05f;
-    Rectangle usefullRec = {rec.x + paddingInline, rec.y + paddingBlock, rec.width - 2*paddingInline, rec.height - 2*paddingBlock};
+    Rectangle usefulRec = {rec.x + paddingInline, rec.y + paddingBlock, rec.width - 2*paddingInline, rec.height - 2*paddingBlock};
     int nInlineGaps = columns-1;
 
-    float squareSize = usefullRec.width / (float)((float)columns + ((float)nInlineGaps / 2.0f));
+    float squareSize = usefulRec.width / (float)((float)columns + ((float)nInlineGaps / 2.0f));
     float gapInline = squareSize / 2;
 
-    int lines = (int)(usefullRec.height / squareSize);
+    int lines = (int)(usefulRec.height / squareSize);
     int nBlockGaps = lines-1;
-    if ((usefullRec.height - (lines * squareSize)) / nBlockGaps < gapInline/2) {
+    if ((usefulRec.height - (lines * squareSize)) / nBlockGaps < gapInline/3) {
         lines--;
         nBlockGaps--;
     }
 
-    float gapBlock = (usefullRec.height - (lines * squareSize)) / nBlockGaps;
+    float gapBlock = (usefulRec.height - (lines * squareSize)) / nBlockGaps;
 
     int i = 0;
     int j = 0;
@@ -73,8 +77,8 @@ void DrawLevelSquareList(LevelSquare** levelSquares, int countLevels, Rectangle 
 
     while((i*columns + j) < countLevels && i < lines) {
         index = i*columns + j;
-        levelSquares[index]->rec->x = usefullRec.x + j*(squareSize + gapInline);
-        levelSquares[index]->rec->y = usefullRec.y + i*(squareSize + gapBlock);
+        levelSquares[index]->rec->x = usefulRec.x + j*(squareSize + gapInline);
+        levelSquares[index]->rec->y = usefulRec.y + i*(squareSize + gapBlock);
         levelSquares[index]->rec->width = squareSize;
         levelSquares[index]->rec->height = squareSize;
         DrawLevelSquare(levelSquares[index]);
@@ -129,19 +133,19 @@ void verifyMouseMenu(LevelSquare** levelSquares, int countLevels) {
 
 }
 
-void DrawLevelNumber(char nChar[3], int posX, int posY, bool hover) {
-    DrawTextEx(fontDefault, nChar, (Vector2) {posX + 2, posY + 2}, buttonTextSize, 2, TEXT_SHADOW_COLOR);
+void DrawLevelNumber(char nChar[3], int posX, int posY, float fontSize, bool hover) {
+    DrawTextEx(fontDefault, nChar, (Vector2) {posX + 2, posY + 2}, fontSize, 2, TEXT_SHADOW_COLOR);
     if(hover) {
-        DrawTextEx(fontDefault, nChar, (Vector2) {posX, posY}, buttonTextSize, 2, TEXT_COLOR_HOVER);
+        DrawTextEx(fontDefault, nChar, (Vector2) {posX, posY}, fontSize, 2, TEXT_COLOR_HOVER);
     } else {
-        DrawTextEx(fontDefault, nChar, (Vector2) {posX, posY}, buttonTextSize, 2, TEXT_COLOR);
+        DrawTextEx(fontDefault, nChar, (Vector2) {posX, posY}, fontSize, 2, TEXT_COLOR);
     }
 }
 
 void DrawMenuScreen(LevelSquare** levelSquareList, int countLevels) {
 
-    Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.3)/2, windowHeight/2 - ((float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3))/2, windowWidth/1.3, (float)((float) simplePanel.height/ (float) simplePanel.width) * (windowWidth/1.3)};
-	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3))/2, windowHeight/2 - (windowHeight/1.3)/2, (float)((float)simplePanel.width/(float)simplePanel.height) * (windowHeight/1.3), windowHeight/1.3};
+    Rectangle panelRecBasedWidth = {windowWidth/2 - (windowWidth/1.3)/2, windowHeight/2 - ((float)((float) levelsPanelTex.height/ (float) levelsPanelTex.width) * (windowWidth/1.3))/2, windowWidth/1.3, (float)((float) levelsPanelTex.height/ (float) levelsPanelTex.width) * (windowWidth/1.3)};
+	Rectangle panelRecBasedHeight = {windowWidth/2 - ((float)((float)levelsPanelTex.width/(float)levelsPanelTex.height) * (windowHeight/1.3))/2, windowHeight/2 - (windowHeight/1.3)/2, (float)((float)levelsPanelTex.width/(float)levelsPanelTex.height) * (windowHeight/1.3), windowHeight/1.3};
 	Rectangle panelRec;
 	if (panelRecBasedHeight.width < panelRecBasedWidth.width) {
 		panelRec = panelRecBasedHeight;
@@ -153,11 +157,15 @@ void DrawMenuScreen(LevelSquare** levelSquareList, int countLevels) {
     DrawBackgroundDarkFilter();
 
 
-    // DrawSimplePanel(panelRec.x, panelRec.y, panelRec.width);
-    DrawRectangleRec(panelRec, BLUE);
+    DrawLevelsPanel(panelRec.x, panelRec.y, panelRec.width);
 
-    DrawLevelSquareList(levelSquareList, countLevels, panelRec, 5);
+    float panelRecPaddingTop = panelRec.height * (80.0f/464.0f);
+    float panelRecPaddingBottom = panelRec.height * (40.0f/464.0f);
+    float panelRecPaddingInline = panelRec.width * (40.0f/600.0f);
 
-    //DrawLevelSquareList(levelSquareList, countLevels, panelRec, 6);
+    Rectangle usefulRec = {panelRec.x + panelRecPaddingInline, panelRec.y + panelRecPaddingTop, panelRec.width - 2*panelRecPaddingInline, panelRec.height - panelRecPaddingBottom - panelRecPaddingTop};
+
+    DrawLevelSquareList(levelSquareList, countLevels, usefulRec, 5);
+
     verifyMouseMenu(levelSquareList, countLevels);
 }

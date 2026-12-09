@@ -22,7 +22,7 @@ Texture2D backgroundDarkTreesTex;
 Texture2D logoTex;
 Texture2D buttonLightTex;
 Texture2D buttonLightHoverTex;
-Texture2D simplePanel;
+Texture2D levelsPanelTex;
 Texture2D victoryPanelTex;
 Texture2D defeatPanelTex;
 Texture2D gameplayPanelTex;
@@ -92,14 +92,14 @@ void LoadUITexturePack() {
     buttonLightHoverTex = LoadTexture("resources/uiTextures/button_light_hover.png");
     SetTextureFilter(buttonLightHoverTex, TEXTURE_FILTER_POINT);
 
-    simplePanel = LoadTexture("resources/uiTextures/simple_panel.png");
-    SetTextureFilter(simplePanel, TEXTURE_FILTER_POINT);
+    levelsPanelTex = LoadTexture("resources/uiTextures/levels_panel.png");
+    SetTextureFilter(levelsPanelTex, TEXTURE_FILTER_POINT);
 
     victoryPanelTex = LoadTexture("resources/uiTextures/victory_panel.png");
-    SetTextureFilter(simplePanel, TEXTURE_FILTER_POINT);
+    SetTextureFilter(victoryPanelTex, TEXTURE_FILTER_POINT);
 
     defeatPanelTex = LoadTexture("resources/uiTextures/defeat_panel.png");
-    SetTextureFilter(simplePanel, TEXTURE_FILTER_POINT);
+    SetTextureFilter(defeatPanelTex, TEXTURE_FILTER_POINT);
 
     gameplayPanelTex = LoadTexture("resources/uiTextures/gameplay_panel.png");
     SetTextureFilter(gameplayPanelTex, TEXTURE_FILTER_POINT);
@@ -161,7 +161,7 @@ void UnloadUITextures(void) {
     UnloadTexture(backgroundColorfulTreesTex);
     UnloadTexture(backgroundDarkTreesTex);
     UnloadTexture(logoTex);
-    UnloadTexture(simplePanel);
+    UnloadTexture(levelsPanelTex);
     UnloadTexture(victoryPanelTex);
     UnloadTexture(defeatPanelTex);
     UnloadTexture(gameplayPanelTex);
@@ -238,10 +238,10 @@ void DrawBackgroundDarkFilter() {
     DrawRectangle(0, 0, windowWidth, windowHeight, (Color) {0, 0, 0, 100});
 }
 
-void DrawSimplePanel(int x, int y, int width) {
-    Rectangle source = { 0, 0, (float)simplePanel.width, (float)simplePanel.height }; //altura do png e largura
-    Rectangle dest   = { (float) x, (float) y, (float) width, (float)((float)simplePanel.height/(float)simplePanel.width) * width };
-    DrawTexturePro(simplePanel, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
+void DrawLevelsPanel(int x, int y, int width) {
+    Rectangle source = { 0, 0, (float)levelsPanelTex.width, (float)levelsPanelTex.height }; //altura do png e largura
+    Rectangle dest   = { (float) x, (float) y, (float) width, (float)((float)levelsPanelTex.height/(float)levelsPanelTex.width) * width };
+    DrawTexturePro(levelsPanelTex, source, dest, (Vector2){ 0, 0 }, 0.0f, WHITE); //adapta a pixelart para quaisquer alteracoes na resolucao da tela
 }
 
 void DrawGameplayPanel(int x, int y, int width) {
