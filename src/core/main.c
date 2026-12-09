@@ -43,6 +43,7 @@ int main() {
 	LoadMapTexturePack(folder);
 	LoadUITexturePack();
 	LoadEffectsTextures();
+	LoadPlayerTextures();
 
 	setVolumes();
 	
@@ -163,6 +164,7 @@ int main() {
 	UnloadMapTextures();
 	UnloadUITextures();
 	UnloadEffectsTextures();
+	UnloadPlayerTextures();
 	UnloadSounds();
 	CloseAudioDevice();
 

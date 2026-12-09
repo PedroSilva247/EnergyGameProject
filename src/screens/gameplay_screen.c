@@ -444,19 +444,19 @@ void verifyKeyboardPause() {
 void verifyKeyboardGameplay(Player* player, Level* level) {
     if (IsKeyPressed(player->controlKeys->keyDown)){
         movePlayer('y', 1, level, player);
-        player->direction = DIR_DOWN;
+        player->direction = 'd';
     }
     if (IsKeyPressed(player->controlKeys->keyUp)){
         movePlayer('y', -1, level, player);
-        player->direction = DIR_UP;
+        player->direction = 'u';
     }
     if (IsKeyPressed(player->controlKeys->keyRight)){
         movePlayer('x', 1, level, player);
-        player->direction = DIR_RIGHT;
+        player->direction = 'r';
     }
     if (IsKeyPressed(player->controlKeys->keyLeft)){
         movePlayer('x', -1, level, player);
-        player->direction = DIR_LEFT;
+        player->direction = 'l';
     }  
 	if (IsKeyPressed(KEY_ESCAPE)){
         currentScreenGameplay = SCREEN_GAMEPLAY_PAUSE;
