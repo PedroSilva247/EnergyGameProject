@@ -13,7 +13,11 @@
 
 
 
-
+void verifyKeyboardStart() {
+    if (IsKeyPressed(KEY_ESCAPE)){
+        quit = true;
+    }  
+}
 
 void DrawStartScreen() {
     DrawBackground(0);
@@ -30,5 +34,6 @@ void DrawStartScreen() {
     updateButton(startScreenButtons[0], buttonRec);
     DrawButton(startScreenButtons[0], &buttonLightTex, &buttonLightHoverTex);
     verifyMouseButtons(startScreenButtons, countStartScreenButtons);
+    verifyKeyboardStart();
 }
 

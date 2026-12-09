@@ -116,6 +116,12 @@ LevelSquare** createLevelSquareList(Level* levels[100], int countLevels, Vector2
     return newLevelSquareList;
 }
 
+void verifyKeyboardMenu() {
+    if (IsKeyPressed(KEY_ESCAPE)){
+        currentScreen = SCREEN_START;
+    }  
+}
+
 void verifyMouseMenu(LevelSquare** levelSquares, int countLevels) {
     Vector2 mousePos = GetMousePosition();
     levelHover = 0;
@@ -168,4 +174,5 @@ void DrawMenuScreen(LevelSquare** levelSquareList, int countLevels) {
     DrawLevelSquareList(levelSquareList, countLevels, usefulRec, 5);
 
     verifyMouseMenu(levelSquareList, countLevels);
+    verifyKeyboardMenu();
 }

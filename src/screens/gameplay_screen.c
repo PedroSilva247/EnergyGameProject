@@ -461,6 +461,12 @@ void verifyKeyboardGameplay(Player* player, Level* level) {
 	if (IsKeyPressed(KEY_ESCAPE)){
         currentScreenGameplay = SCREEN_GAMEPLAY_PAUSE;
     }  
+	if (IsKeyPressed(KEY_R)){
+        playSameLevel();
+    }  
+	if (IsKeyPressed(KEY_G)) {
+		giveUp();
+	}
 }
 
 

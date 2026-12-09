@@ -125,7 +125,7 @@ int main() {
 	float unitY;
 
     SetTargetFPS(120);
-	while(!WindowShouldClose()) {
+	while(!WindowShouldClose() && quit == false) {
 		
 		UpdateMusic();
 

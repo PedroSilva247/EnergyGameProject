@@ -3,7 +3,7 @@
 #include <raylib.h>
 
 
-
+bool quit = false;
 
 int windowWidth = 1200;
 int windowHeight = 960;

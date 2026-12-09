@@ -22,7 +22,7 @@ extern int windowHeight;
 extern int countLevels;
 extern Level** levels;
 
-
+extern bool quit;
 
 extern float unitY;
 extern float unitX;
