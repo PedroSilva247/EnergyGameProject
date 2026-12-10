@@ -22,8 +22,6 @@ extern Texture2D playerPortraitTex;
 extern Texture2D playerPortraitBlindTex;
 extern Texture2D playerPortraitInvisibleTex;
 extern Texture2D playerPortraitBlindInvisibleTex;
-extern Texture2D iconBlindnessTex;
-extern Texture2D iconInvisibilityTex;
 extern Texture2D statsPanelTex;
 extern Texture2D energyIconTex;
 extern Texture2D crystalIconTex;

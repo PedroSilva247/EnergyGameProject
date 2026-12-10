@@ -32,8 +32,6 @@ Texture2D playerPortraitTex;
 Texture2D playerPortraitBlindTex;
 Texture2D playerPortraitInvisibleTex;
 Texture2D playerPortraitBlindInvisibleTex;
-Texture2D iconBlindnessTex;
-Texture2D iconInvisibilityTex;
 Texture2D energyIconTex;
 Texture2D crystalIconTex;
 Texture2D statsPanelTex;
@@ -118,12 +116,6 @@ void LoadUITexturePack() {
 
     playerPortraitBlindInvisibleTex = LoadTexture("resources/uiTextures/retrato_vendado_invisivel.png");
     SetTextureFilter(playerPortraitBlindInvisibleTex, TEXTURE_FILTER_POINT);
-
-    iconBlindnessTex = LoadTexture("resources/uiTextures/icone_cegueira.png");
-    SetTextureFilter(iconBlindnessTex, TEXTURE_FILTER_POINT);
-
-    iconInvisibilityTex = LoadTexture("resources/uiTextures/icone_invisivel.png");
-    SetTextureFilter(iconInvisibilityTex, TEXTURE_FILTER_POINT);
 
     energyIconTex = LoadTexture("resources/uiTextures/energy_icon.png");
     SetTextureFilter(energyIconTex, TEXTURE_FILTER_POINT);
