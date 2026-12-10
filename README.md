@@ -46,7 +46,7 @@ gcc -std=c11 -Wall -Wextra -o jogo */**/*.c -lraylib -lGL -lm -lpthread -ldl -lr
 
 ## Leitura do mapa
 
-O programa lê todos os mapas presentes na pasta /resources/levels com nomes "levelN.tex" sendo N sempre começando em 1 e somando 1 a cada level. Os arquivos .txt devem seguir o modelo presente na pasta levels.
+O programa lê todos os mapas presentes na pasta /resources/levels com nomes "levelN.txt" sendo N sempre começando em 1 e somando 1 a cada level. Os arquivos .txt devem seguir o modelo presente na pasta levels.
 
 ## Efeitos dos Eventos
 
